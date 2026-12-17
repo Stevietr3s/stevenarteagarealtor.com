@@ -28,6 +28,7 @@ if (template === "grove" || template === "dwell") {
   }
 }
 const sizes = template === "dwell" ? "max(100vw, 145svh)" : template === "grove" || template === "juniper" ? "(max-width: 700px) 130vw, 62vw" : "max(100vw, 60svh)";
+const backdrop = !demo ? { image: "/images/hero-home.webp", alt: "" } : undefined;
 const words = hero.headline.split(/\s+/);
 const emphasisLength = { dwell: 2, juniper: 2, form: 1, grove: 1, tide: 2 }[template];
 const split = words.length - Math.min(Math.ceil(words.length / 2), emphasisLength);
@@ -35,6 +36,9 @@ const opening = words.slice(0, split).join(" ");
 const ending = words.slice(split).join(" ");
 ---
 <section class="realtor-hero" aria-labelledby="realtor-hero-title">
+  {backdrop && <div class="hero-backdrop" aria-hidden="true">
+    <RealtorImage photo={backdrop} sizes="100vw" priority decorative />
+  </div>}
   <div class="realtor-hero-inner">
     {!marketInHeadline && <p class="realtor-kicker"><span data-preview-market>{profile.market}</span></p>}
     <h1 id="realtor-hero-title">{opening && opening + " "}<em>{ending}</em></h1>
