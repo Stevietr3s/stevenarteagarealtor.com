@@ -19,6 +19,7 @@ interface Props {
 }
 
 const { template, profile, hero, demo, services } = Astro.props;
+const marketInHeadline = Boolean(profile.market) && hero.headline.includes(profile.market.replace(/\.+$/, ""));
 const sources = demo ? servicePhotos : services;
 const photos: Photo[] = [hero];
 if (template === "grove" || template === "dwell") {
@@ -35,10 +36,11 @@ const ending = words.slice(split).join(" ");
 ---
 <section class="realtor-hero" aria-labelledby="realtor-hero-title">
   <div class="realtor-hero-inner">
-    <p class="realtor-kicker"><span data-preview-market>{profile.market}</span></p>
+    {!marketInHeadline && <p class="realtor-kicker"><span data-preview-market>{profile.market}</span></p>}
     <h1 id="realtor-hero-title">{opening && opening + " "}<em>{ending}</em></h1>
     <div class="hero-summary">
       <p>{hero.summary}</p>
+      {hero.alt.startsWith("Placeholder:") && <p class="photo-placeholder-note">{hero.alt}</p>}
       <CallLink name={profile.name} phone={profile.phone} preview={!!demo} class="realtor-button" />
     </div>
   </div>

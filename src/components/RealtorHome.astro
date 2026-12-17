@@ -4,6 +4,7 @@ import { realtorPath, serviceCard, serviceNames, type Photo, type ServiceOverrid
 import type { About, Profile } from "../lib/site";
 import type { Theme } from "../lib/themes";
 import HomeHero from "./HomeHero.astro";
+import HomeAreas from "./HomeAreas.astro";
 import Arrow from "./Arrow.astro";
 import RealtorImage from "./RealtorImage.astro";
 import HomeAbout from "./HomeAbout.astro";
@@ -16,12 +17,14 @@ interface Props {
   hero: Photo & { headline: string; summary: string };
   demo?: Theme;
   about?: About;
+  areas?: string[];
   services?: Partial<Record<(typeof serviceNames)[number], ServiceOverrides>>;
 }
 
-const { template, profile, hero, demo, about, services } = Astro.props;
+const { template, profile, hero, demo, about, areas, services } = Astro.props;
 ---
 <HomeHero {template} {hero} {profile} {demo} {services} />
+{areas?.length ? <HomeAreas {areas} /> : null}
 
 <section id="services" class="home-paths realtor-width" aria-labelledby="home-paths-title">
   <h2 id="home-paths-title">Where are you headed?</h2>

@@ -54,6 +54,7 @@ const siteSchema = z.strictObject({
     image: text,
     alt: text,
   }),
+  areas: z.array(text.min(1)).min(1).optional(),
 });
 
 function parseSite() {
@@ -108,6 +109,12 @@ export const isCatalog = site.mode === "catalog";
 export const isIndexable = site.mode === "site" && site.indexable && process.env.SITE_PREVIEW !== "1";
 export type Profile = typeof site.profile;
 export type About = typeof site.about;
+
+export function formatLicense(license: string) {
+  const value = license.trim();
+  if (!value) return "";
+  return /^DRE\b/i.test(value) ? value : `License ${value}`;
+}
 
 export function brandFor(template: Theme, brand: Partial<Brand> = {}): Brand {
   return { ...themes[template].brand, ...brand };

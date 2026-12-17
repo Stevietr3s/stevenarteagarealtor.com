@@ -1,3 +1,9 @@
+# Steven Arteaga, Realtor
+
+Juniper site for Steven Arteaga (Pellego, Inc.), served at the root of stevenarteagarealtor.com. Indexing stays off until the owner approves a public release. Business details, the areas served, and placeholders live in [site.config.json](site.config.json).
+
+The sections below are the Agent Sites starter notes.
+
 # Agent Sites
 
 One Astro starter for independent real estate websites. The catalog includes five responsive designs and gives each realtor a personalized prompt for the agent that will manage their site.

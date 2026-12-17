@@ -1,28 +1,46 @@
 {
   "version": 1,
-  "mode": "catalog",
+  "mode": "site",
   "indexable": false,
   "siteUrl": "",
-  "template": "dwell",
+  "template": "juniper",
   "brand": {},
   "profile": {
-    "name": "",
-    "brokerage": "",
-    "phone": "",
-    "email": "",
-    "license": "",
-    "address": "",
-    "market": "",
-    "bio": "",
-    "disclosures": []
+    "name": "Steven Arteaga",
+    "brokerage": "Pellego, Inc.",
+    "phone": "(916) 287-0299",
+    "email": "steven.arteaga@pellego.com",
+    "license": "DRE #02172295",
+    "address": "23121 Verdugo Dr #100, Laguna Hills, CA 92653",
+    "market": "Roseville, Lincoln, Rocklin, and Greater Sacramento",
+    "bio": "Steven Arteaga is a licensed real estate agent with Pellego, Inc., based in Laguna Hills. He became a Realtor in 2022, initially serving clients in Orange County before relocating to Roseville in 2024.",
+    "disclosures": [
+      "Equal Housing Opportunity. Housing is offered in compliance with federal, state, and local fair housing laws."
+    ]
   },
-  "about": {},
+  "about": {
+    "portrait": {
+      "image": "/images/steven-arteaga.webp",
+      "alt": "Steven Arteaga, Realtor"
+    },
+    "story": "Steven Arteaga is a licensed real estate agent with Pellego, Inc., based in Laguna Hills. He became a Realtor in 2022, initially serving clients in Orange County before relocating to Roseville in 2024.\n\nSteven graduated from UC Davis in 2011 with a degree in Civil Engineering and has worked in the construction industry in CA, AZ, and TX. His combined experience in engineering, construction, and real estate gives him a unique perspective to help clients make informed decisions when buying or selling property.\n\nAs a member of the local MLS, Steven can provide exclusive access to MLS data and valuable insights into market conditions.\n\nFor questions about listings or the real estate market, please contact Steven at (916) 287-0299."
+  },
   "services": {},
-  "seo": {},
+  "seo": {
+    "about": {
+      "description": "Steven Arteaga, Realtor with Pellego, Inc., serving Roseville, Lincoln, Rocklin, and Greater Sacramento."
+    }
+  },
+  "areas": [
+    "Roseville",
+    "Lincoln",
+    "Rocklin",
+    "Greater Sacramento"
+  ],
   "hero": {
-    "headline": "",
-    "summary": "",
-    "image": "",
-    "alt": ""
+    "headline": "Roseville, Lincoln, Rocklin, and Greater Sacramento.",
+    "summary": "Steven Arteaga, Realtor with Pellego, Inc., serving Roseville, Lincoln, Rocklin, and Greater Sacramento.",
+    "image": "/images/juniper.webp",
+    "alt": "Placeholder: hero and listing photo"
   }
 }

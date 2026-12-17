@@ -1,0 +1,17 @@
+---
+interface Props {
+  areas: string[];
+}
+
+const { areas } = Astro.props;
+---
+<section id="areas" class="home-areas" aria-labelledby="home-areas-title">
+  <div class="realtor-width">
+    <p class="realtor-kicker">Service area</p>
+    <h2 id="home-areas-title">Areas served</h2>
+    <ul>
+      {areas.map((area) => <li>{area}</li>)}
+    </ul>
+    <p class="home-areas-note">Placeholder: notes about each area</p>
+  </div>
+</section>
