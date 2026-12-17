@@ -5,10 +5,13 @@ import type { Photo } from "../lib/services";
 import type { Profile } from "../lib/site";
 
 const { profile, photo, preview } = Astro.props as { profile: Profile; photo: Photo; preview: boolean };
+const background = !preview
+  ? { image: "/images/lets-talk.webp", alt: "" }
+  : photo.image ? photo : undefined;
 ---
 <section id="contact" class="home-contact" aria-labelledby="home-contact-title" tabindex="-1">
-  {photo.image && <div class="home-contact-photo" aria-hidden="true">
-    <RealtorImage {photo} sizes="100vw" decorative />
+  {background && <div class="home-contact-photo" aria-hidden="true">
+    <RealtorImage photo={background} sizes="100vw" decorative />
   </div>}
   <div class="home-contact-layout realtor-width">
     <div class="home-contact-main">
