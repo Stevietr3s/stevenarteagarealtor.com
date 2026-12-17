@@ -55,6 +55,12 @@ const siteSchema = z.strictObject({
     alt: text,
   }),
   areas: z.array(text.min(1)).min(1).optional(),
+  socials: z.strictObject({
+    facebook: text,
+    instagram: text,
+    linkedin: text,
+    zillow: text,
+  }).partial().default({}),
 });
 
 function parseSite() {

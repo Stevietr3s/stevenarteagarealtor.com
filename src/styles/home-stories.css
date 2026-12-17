@@ -87,8 +87,8 @@
   padding-block: clamp(3.8rem, 10vw, 10rem);
 }
 .home-contact-photo, .home-contact-photo::after { position: absolute; inset: 0; z-index: -1; }
-.home-contact-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 65% 57%; opacity: .64; }
-.home-contact-photo::after { content: ""; z-index: 1; background: linear-gradient(90deg, #15120ff7 9%, #15120fdf 40%, #15120f67 100%); }
+.home-contact-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.home-contact-photo::after { content: ""; z-index: 1; background: linear-gradient(100deg, #0b1512ee 0%, #0b1512d4 46%, #0b1512ea 100%); }
 .home-contact-layout { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr); gap: clamp(1.5rem, 7vw, 7rem); align-items: center; }
 .home-contact h2 { margin: .75rem 0 1rem; max-width: 13ch; font-size: clamp(3rem, 6.3vw, 7rem); }
 .home-contact-main > p:not(.realtor-kicker) { max-width: 48ch; font-size: clamp(1rem, 1.66vw, 1.24rem); }
@@ -130,7 +130,7 @@
   .home-about-grid:has(.home-about-specialties), .home-contact-layout, .home-journal-grid { grid-template-columns: 1fr; }
   .home-about-grid.home-about-with-portrait { grid-template-columns: 1fr; grid-template-areas: "intro" "photo" "specialties"; gap: 1.45rem; }
   .home-about-portrait { max-width: 29rem; justify-self: start; }
-  .home-contact-photo::after { background: linear-gradient(160deg, #15120fe8, #15120fbe 60%, #15120fee); }
+  .home-contact-photo::after { background: linear-gradient(180deg, #0b1512e6, #0b1512d0 55%, #0b1512ee); }
   .home-contact-main .realtor-button { gap: .35rem .65rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -227,7 +227,7 @@
   .realtor-form .journal-archive-grid .home-journal-entry h2 { font-size: clamp(2.2rem, 4vw, 4.5rem); }
 }
 
-.realtor-juniper .home-contact-photo::after { background: linear-gradient(115deg,#0b241bf5,#15262099); }
+.realtor-juniper .home-contact-photo::after { background: linear-gradient(100deg, #0b1512f0 0%, #0b1512d6 48%, #0b1512ee 100%); }
 .realtor-juniper .home-contact-aside { border-width: 1px 0; background: transparent; backdrop-filter: none; padding-inline: 0; }
 .realtor-form .home-contact-aside { color: var(--site-button-ink); background: var(--site-accent); border: 0; }
 .realtor-form .home-contact-aside .home-contact-details { border-color: currentColor; }

@@ -8,7 +8,8 @@ import PellegoLogo from "./PellegoLogo.astro";
 import DirectCell from "./DirectCell.astro";
 import CallLink from "./CallLink.astro";
 import { phoneHref } from "../lib/phone";
-import { formatLicense } from "../lib/site";
+import { formatLicense, site } from "../lib/site";
+import FindSteven from "./FindSteven.astro";
 
 interface Props {
   template: Theme;
@@ -51,30 +52,33 @@ const servicePage = page === "buyers" || page === "sellers";
   </header>
   <main id="main-content" tabindex="-1"><slot /></main>
   <footer class="realtor-footer">
-    <div>
-      <a class="realtor-wordmark" href={homeLink}>
-        {demo ? <BrandMark {template} /> : <PellegoLogo />}
-        <span data-preview-name>{profile.name}</span>
-      </a>
-      <p data-preview-brokerage>{profile.brokerage}</p>
-      <nav aria-label="Footer">
-        {navigation.map(([section, label]) => (
-          <a href={realtorPath(section, demo)}>{label}</a>
-        ))}
-      </nav>
+    <div class="realtor-footer-main">
+      <div>
+        <a class="realtor-wordmark" href={homeLink}>
+          {demo ? <BrandMark {template} /> : <PellegoLogo />}
+          <span data-preview-name>{profile.name}</span>
+        </a>
+        <p data-preview-brokerage>{profile.brokerage}</p>
+        <nav aria-label="Footer">
+          {navigation.map(([section, label]) => (
+            <a href={realtorPath(section, demo)}>{label}</a>
+          ))}
+        </nav>
+      </div>
+      <div class="realtor-footer-details">
+        {demo && <p>Illustrative template preview</p>}
+        <p data-preview-license>{formatLicense(profile.license)}</p>
+        <p data-preview-address>{profile.address}</p>
+        {!demo && (
+          <p class="realtor-footer-contact">
+            <a href={phoneHref(profile.phone)}>{profile.phone}</a>
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          </p>
+        )}
+        {profile.disclosures.map((disclosure) => <p>{disclosure}</p>)}
+      </div>
     </div>
-    <div class="realtor-footer-details">
-      {demo && <p>Illustrative template preview</p>}
-      <p data-preview-license>{formatLicense(profile.license)}</p>
-      <p data-preview-address>{profile.address}</p>
-      {!demo && (
-        <p class="realtor-footer-contact">
-          <a href={phoneHref(profile.phone)}>{profile.phone}</a>
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        </p>
-      )}
-      {profile.disclosures.map((disclosure) => <p>{disclosure}</p>)}
-    </div>
+    {!demo && <FindSteven socials={site.socials} />}
   </footer>
 </div>
 
