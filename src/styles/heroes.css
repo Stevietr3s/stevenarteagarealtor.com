@@ -1,0 +1,205 @@
+.realtor-hero { position: relative; display: grid; isolation: isolate; }
+.realtor-hero-inner { align-self: center; min-width: 0; }
+.realtor-hero h1 { margin-block: .27em .24em; letter-spacing: -.055em; line-height: .99; text-wrap: balance; }
+.hero-summary p { font-size: clamp(1.05rem, 1.36vw, 1.35rem); line-height: 1.5; max-width: 35ch; }
+.hero-art { position: relative; min-width: 0; }
+.hero-photos, .hero-photo { position: absolute; inset: 0; }
+.hero-photo { overflow: clip; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-controls { display: flex; align-items: center; gap: .65rem; z-index: 1; }
+.gallery-count { display: flex; align-items: center; gap: .9rem; margin-right: 1.1rem; font: 550 .8rem "DM Sans Variable", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .05em; }
+.gallery-track { width: clamp(50px, 7vw, 120px); background: color-mix(in srgb,currentColor 40%,transparent); height: 1px; }
+.gallery-track::before { content: ""; display: block; background: currentColor; height: 2px; width: calc(100% / var(--count)); transform: translate(calc(var(--index,0) * 100%)); }
+.gallery-controls button, .hero-explore .arrow { display: grid; place-items: center; width: 48px; height: 48px; color: inherit; background: none; border-radius: 50%; border: 1px solid color-mix(in srgb,currentColor 60%,transparent); }
+.gallery-controls button:hover, .hero-explore:hover .arrow { color: var(--site-bg); background: var(--site-ink); }
+.hero-explore { display: flex; align-items: center; width: fit-content; gap: 1rem; text-decoration: none; font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; }
+.hero-explore .arrow { padding: 12px; }
+
+/* Dwell • a full-height photographic cover */
+.realtor-dwell.realtor-home .realtor-header {
+  color: #fffaf2;
+  position: absolute;
+  inset: 0 0 auto;
+  border-color: #fff4;
+}
+.realtor-dwell .realtor-hero {
+  min-height: max(660px, 100svh);
+  background: #261f1c;
+  color: #fffaf3;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  padding: clamp(120px, 10vw, 165px) var(--edge) clamp(2rem, 4.8svh, 4rem);
+}
+.realtor-dwell .hero-art { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+.realtor-dwell .hero-photo { opacity: 0; }
+.realtor-dwell .hero-photo[data-position="0"] { opacity: 1; z-index: 1; transform: none; }
+.realtor-dwell .hero-photo img { object-position: 60% 55%; }
+.realtor-dwell .hero-art::after {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(180deg, #0e0a0aa6, transparent 26%, transparent 66%, #120c08b8),
+    linear-gradient(90deg, #100b0aca, #170d087a 39%, transparent 80%);
+}
+.realtor-dwell .realtor-hero-inner { grid-column: 1 / -1; padding-block: 3rem; pointer-events: none; }
+.realtor-dwell .realtor-hero-inner > * { width: fit-content; pointer-events: auto; }
+.realtor-dwell .realtor-hero h1 { max-width: 6.3em; font-size: clamp(5rem, min(9.55vw, 16svh), 12rem); font-weight: 350; line-height: .9; letter-spacing: -.042em; margin: .36em 0 .17em; }
+.realtor-dwell .realtor-hero em { display: block; font-weight: 305; }
+.realtor-dwell .realtor-hero .realtor-kicker { display: flex; gap: 1.1rem; align-items: center; font-weight: 580; letter-spacing: .22em; }
+.realtor-dwell .realtor-hero .realtor-kicker::before { content: ""; width: 3.4rem; background: currentColor; height: 1px; }
+.realtor-dwell .realtor-hero .realtor-button, .realtor-dwell .gallery-controls button:hover, .realtor-dwell .hero-explore:hover .arrow {
+  color: var(--site-ink); background: var(--site-bg); border-color: var(--site-bg);
+}
+.realtor-dwell .hero-summary p { text-shadow: 0 1px 8px #160900de; }
+.realtor-dwell .gallery-controls { justify-self: end; }
+.realtor-dwell .gallery-controls button:not(:hover) { backdrop-filter: blur(10px); }
+
+/* Juniper • the arched print and a pen-and-ink sprig */
+.realtor-juniper .realtor-header { border-bottom: 0; }
+.realtor-juniper .realtor-hero {
+  grid-template-columns: 1fr 1.02fr;
+  margin-inline: var(--edge);
+  padding: clamp(2.4rem, 4vw, 6rem) 3% clamp(3rem, 6vw, 8rem);
+  border-block: 1px solid var(--site-line);
+  gap: 4vw;
+}
+.realtor-juniper .hero-art { min-height: clamp(460px, 47vw, 775px); }
+.realtor-juniper .hero-photos, .realtor-juniper .hero-photo { border-radius: 50% 50% 0 0 / 44% 44% 0 0; }
+.realtor-juniper .hero-photos { border: 1px solid color-mix(in srgb,currentColor 45%,transparent); }
+.realtor-juniper .hero-photo { inset: clamp(.4rem,.85vw,.9rem); }
+.botanical { position: absolute; width: 35%; bottom: -4%; right: -12%; transform-origin: bottom left; }
+.realtor-juniper .realtor-hero h1 { font-size: clamp(3.45rem, 7.4vw, 8.8rem); letter-spacing: -.05em; line-height: 1; margin: .27em 0; }
+.realtor-juniper .realtor-hero em { display: block; }
+.realtor-juniper .realtor-hero .realtor-kicker::after { content: ""; display: block; height: 1px; margin-top: 1.35rem; width: 5rem; background: currentColor; }
+.realtor-juniper .hero-summary p { max-width: 28ch; }
+
+/* Form • poster typography, a city panorama and a hard grid */
+.realtor-form { --form-masthead: clamp(72px, 6vw, 90px); }
+.realtor-form .realtor-header { min-height: var(--form-masthead); }
+.realtor-form .realtor-hero { padding: 0 var(--edge); }
+.realtor-form .realtor-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) 23%; align-items: end; gap: 1.3rem 4vw; padding-block: clamp(2rem, 3.3vw, 4rem); }
+.realtor-form .realtor-hero .realtor-kicker { grid-column: 1 / -1; display: flex; align-items: center; gap: .6rem; }
+.realtor-form .realtor-hero .realtor-kicker::before { content: ""; background: var(--site-accent); width: 10px; height: 10px; }
+.realtor-form .realtor-hero h1 { max-width: 12ch; font-size: clamp(4rem, 9.2vw, 10.4rem); text-wrap: balance; letter-spacing: -.063em; word-spacing: .025em; line-height: 1; margin: 0 0 .04em -.05em; }
+.realtor-form .realtor-hero em { font-style: normal; color: var(--site-highlight); }
+.realtor-form .hero-summary { padding-bottom: .55rem; }
+.realtor-form .hero-summary p { line-height: 1.35; font-weight: 520; }
+.realtor-form .hero-summary .realtor-button { font-size: .92rem; margin-top: 1.25rem; padding-inline: 1rem; width: 100%; justify-content: space-between; }
+.realtor-form .hero-art { min-height: clamp(240px, 25svh, 500px); overflow: clip; }
+@media (min-width: 701px) {
+  .realtor-form .realtor-hero { min-height: calc(100svh - var(--form-masthead)); grid-template-rows: auto 1fr; }
+}
+.realtor-form .hero-photo img { object-position: 50% 57%; }
+.realtor-form .hero-explore { position: absolute; bottom: 0; right: var(--edge); padding: 1.8vw; background: var(--site-accent); color: var(--site-button-ink); }
+.realtor-form .hero-explore .arrow { width: clamp(55px, 6.5vw, 112px); height: auto; padding: 0; border: 0; rotate: -45deg; }
+.realtor-form .hero-explore:hover .arrow { background: none; color: inherit; rotate: 0deg; }
+.realtor-form .hero-explore span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+
+/* Grove • a stack of mounted photographs */
+.realtor-grove .realtor-header { border: none; }
+.realtor-grove .realtor-hero {
+  overflow: clip;
+  grid-template-columns: 1.04fr 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 0 clamp(3rem, 8vw, 10rem);
+  padding: clamp(3.6rem, 6.7vw, 8rem) var(--edge) clamp(2rem, 3vw, 4rem);
+}
+.realtor-grove .realtor-hero-inner { grid-area: 1 / 2 / 3 / 3; padding-bottom: 4vw; }
+.realtor-grove .realtor-hero h1 { font-size: clamp(2.6rem,6.6vw,7.3rem); line-height: 1.03; letter-spacing: -.062em; margin: .21em 0 .35em; }
+.realtor-grove .realtor-hero h1 em { color: var(--site-highlight); font-weight: 440; }
+.realtor-grove .hero-art { grid-area: 1 / 1; perspective: 1300px; margin: 0 4%; min-height: clamp(350px, 37vw, 640px); }
+.realtor-grove .hero-photos { transform-style: preserve-3d; transform: rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)); }
+.realtor-grove .hero-photo { padding: 2.1%; background: #fffdf7; box-shadow: 0 0 1px #44240888, 1px 3px 6px #42290d22, 0 15px 30px #3a210d26; }
+.realtor-grove .hero-photo[data-position="0"] { transform: translateZ(2px) rotate(-4deg); }
+.realtor-grove .hero-photo[data-position="1"] { transform: translateZ(-25px) rotate(5deg); }
+.realtor-grove .hero-photo[data-position="2"] { transform: translateZ(-46px) rotate(11deg); }
+.grove-stamp { position: absolute; color: var(--site-button-ink); background: var(--site-accent); border-radius: 50%; width: clamp(84px, 24%, 146px); top: -11%; right: -9%; box-shadow: 1px 3px 5px #341e132b; }
+.grove-stamp svg { display: block; }
+.grove-stamp .brand-mark { position: absolute; inset: 26%; width: 48%; }
+.realtor-grove .gallery-controls { flex-direction: row; grid-area: 2 / 1; justify-content: center; margin-top: clamp(2.3rem, 5vw, 6rem); }
+.realtor-grove .gallery-count { order: 1; margin: 0 .8rem; }
+.realtor-grove .gallery-controls button:last-of-type { order: 2; }
+
+/* Tide • the horizon is the page divider */
+.realtor-tide .realtor-header { border: 0; }
+.realtor-tide .realtor-hero-inner { padding: clamp(2.7rem, 4.5vw, 6rem) var(--edge) 1.25rem; text-align: center; }
+.realtor-tide .realtor-hero h1 { font-size: clamp(3.3rem, 6.85vw, 8.5rem); line-height: 1.1; letter-spacing: -.056em; word-spacing: .02em; margin: .19em 0; }
+.realtor-tide .realtor-hero em { font: italic 405 1.09em/1 "Newsreader Variable", Georgia, serif; letter-spacing: -.055em; color: var(--site-highlight); }
+.realtor-tide .hero-summary p { max-width: 46ch; margin-inline: auto; text-wrap: balance; }
+.realtor-tide .hero-summary .realtor-button { margin-top: 1.25rem; }
+.realtor-tide .hero-art { min-height: clamp(370px, min(58svh, 37vw), 710px); }
+.realtor-tide .hero-photo img { object-position: 50% 54%; }
+@media (max-width: 700px) {
+  .hero-summary p { font-size: 1.05rem; }
+  .hero-summary .realtor-button { margin-top: 1.25rem; min-height: 49px; }
+  .gallery-controls button, .hero-explore .arrow { width: 44px; height: 44px; }
+  .gallery-count { gap: .55rem; margin-right: .45rem; }
+  .realtor-hero .realtor-kicker { font-size: .67rem; }
+  .realtor-dwell .realtor-hero { min-height: max(625px, 100svh); padding-top: 110px; padding-bottom: max(1.6rem,env(safe-area-inset-bottom)); }
+  .realtor-dwell .realtor-hero-inner { align-self: end; padding-block: 3.5rem; }
+  .realtor-dwell .realtor-hero h1 { font-size: clamp(3.45rem, 15.5vw, 5.65rem); margin: .47em 0 .32em; }
+  .realtor-dwell .hero-art::after { background: linear-gradient(0deg,#0c0806cc 4%,#0f0a077a 59%,transparent 77%, #0009); }
+  .realtor-dwell .hero-photo img { object-position: 69% center; }
+  .realtor-dwell .hero-explore span { display: none; }
+  .realtor-juniper .realtor-hero { grid-template-columns: 1fr; gap: 2.3rem; padding-inline: 5%; }
+  .realtor-juniper .realtor-hero-inner { text-align: center; }
+  .realtor-juniper .realtor-hero h1 { font-size: clamp(3.05rem,12.3vw,4.6rem); margin: .35em auto; }
+  .realtor-juniper .hero-summary p { margin-inline: auto; }
+  .realtor-juniper .realtor-hero .realtor-kicker::after { display: none; }
+  .realtor-juniper .hero-art { min-height: min(88vw, 28rem); }
+  .botanical { width: 33%; right: -10%; }
+  .realtor-form .realtor-hero-inner { grid-template-columns: 1fr; gap: 1rem; }
+  .realtor-form .realtor-hero h1 { font-size: clamp(2.6rem,12.25vw,5.35rem); }
+  .realtor-form .hero-summary { padding: .25rem 0 0; }
+  .realtor-form .hero-summary .realtor-button { width: auto; margin-top: .95rem; }
+  .realtor-form .hero-art { min-height: clamp(320px, 42svh, 490px); }
+  .realtor-grove .realtor-hero { grid-template-columns: 1fr; padding-top: 1.45rem; }
+  .realtor-grove .realtor-hero-inner { grid-area: auto; padding: 0; }
+  .realtor-grove .realtor-hero h1 { font-size: clamp(2.75rem, 11vw, 4.4rem); }
+  .realtor-grove .hero-art { grid-area: auto; margin: 4.3rem 6% 0; min-height: min(75vw, 26rem); }
+  .realtor-grove .gallery-controls { grid-area: auto; margin-top: 2.65rem; }
+  .realtor-tide .realtor-hero-inner { padding-top: 2rem; }
+  .realtor-tide .realtor-hero h1 { font-size: clamp(2.85rem, 11vw, 4.3rem); margin-block: .27em; }
+  .realtor-tide .hero-art { min-height: max(325px, 48svh); }
+  .realtor-tide .hero-photo img { object-position: 54% center; }
+}
+@media (min-width: 701px) and (max-height: 680px) {
+  .realtor-dwell .realtor-hero { min-height: max(540px, 100svh); padding-block: 90px 1.55rem; }
+  .realtor-dwell .realtor-hero-inner { padding-block: 1.2rem; }
+  .realtor-dwell .realtor-hero h1 { font-size: clamp(4.5rem, 14.5svh, 6rem); }
+  .realtor-juniper .hero-art { min-height: 40vw; }
+  .realtor-juniper .realtor-hero h1 { font-size: 6.2vw; }
+  .realtor-form .realtor-hero-inner { padding-block: 1.6rem; }
+  .realtor-form .realtor-hero h1 { font-size: 8vw; }
+  .realtor-grove .hero-art { min-height: 32vw; }
+  .realtor-grove .realtor-hero { padding-top: 5vw; }
+  .realtor-tide .realtor-hero-inner { padding-block: 1.5rem .5rem; }
+  .realtor-tide .hero-art { min-height: 44svh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .realtor-hero-inner > * { animation: cover-type .95s var(--curve) backwards; }
+  .realtor-hero-inner h1 { animation-delay: .075s; }
+  .hero-summary { animation-delay: .15s; }
+  .realtor-dwell .hero-photo { transition: opacity .7s, transform 1.45s var(--curve); }
+  .realtor-dwell .hero-photo[aria-hidden="true"] { transform: scale(1.09); }
+  .realtor-dwell .hero-photos { animation: cover-focus 2.4s var(--curve); }
+  .gallery-track::before, .hero-explore .arrow, .gallery-controls button { transition: .45s var(--curve); }
+  .realtor-juniper .botanical { animation: sprout 1.8s var(--curve); }
+  .realtor-juniper .hero-photo, .realtor-form .hero-photo { animation: unmask 1s var(--curve); }
+  .realtor-grove .hero-photos { transition: transform .45s var(--curve); }
+  .realtor-grove .hero-photo { transition: transform .85s var(--curve); animation: deal 1s var(--curve); }
+  .realtor-grove .hero-photo[aria-hidden="false"] { animation: flip .8s var(--curve); }
+  .grove-stamp svg:first-child { animation: stamp-in 1.25s var(--curve); }
+  @supports (animation-timeline: view()) {
+    .realtor-tide .hero-photo img, .realtor-form .hero-photo img {
+      animation: realtor-parallax linear both;
+      animation-timeline: view();
+    }
+    .realtor-grove .grove-stamp { animation: stamp-in linear both; animation-timeline: view(); }
+  }
+}
+@keyframes cover-type { from { translate: 0 26px; opacity: .2; } }
+@keyframes cover-focus { from { transform: scale(1.08); } }
+@keyframes unmask { from { clip-path: inset(0 0 90%); } to { clip-path: inset(0); } }
+@keyframes sprout { from { rotate: 13deg; scale: .8; } }
+@keyframes deal { from { transform: rotate(-4deg); } }
+@keyframes flip { 40% { translate: -7% -3% 75px; rotate: y -21deg; } }
+@keyframes stamp-in { from { rotate: -85deg; } }

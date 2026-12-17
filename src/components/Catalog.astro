@@ -1,0 +1,438 @@
+---
+import "../styles/catalog.css";
+import BrandMark from "./BrandMark.astro";
+import Arrow from "./Arrow.astro";
+import Showcase from "./Showcase.astro";
+import Contours from "./Contours.astro";
+import { sitePath } from "../lib/paths";
+import { fonts, themes } from "../lib/themes";
+import { realtorPath, realtorPages } from "../lib/services";
+
+const initial = themes.dwell;
+const initialPath = realtorPath("home", "dwell");
+const starterPath = sitePath("/download/agent-sites-starter.zip");
+const grokBotUrl = "https://x.ai/bot/06yESqR0_9lyObeIWJFas";
+const templateList = Object.entries(themes);
+const steps = [
+  { icon: "layout", title: "Choose a starting point", detail: "Compare the layouts on desktop and mobile, then tune the colors and typography to suit your brand." },
+  { icon: "chat", title: "Hand it to your agent", detail: "Copy a setup prompt with your design choices and business details. Bring your own design reference if you have one." },
+  { icon: "globe", title: "Launch it and keep it current", detail: "Your agent works from the same files to publish the site, draft articles, and maintain search metadata." },
+];
+---
+<div class="catalog">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="catalog-logo" href={sitePath("/")} aria-label="Agent Sites home">
+        <BrandMark template="studio" />Agent Sites
+      </a>
+      <nav aria-label="Catalog">
+        <a class="nav-current" href="#templates">Templates</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <button class="action action-primary" aria-haspopup="dialog" aria-controls="setup-prompt" data-open-prompt>Get setup prompt <Arrow direction="out" /></button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="catalog-intro-wrap" aria-labelledby="catalog-title">
+      <Contours />
+      <div class="catalog-intro wrap">
+        <div class="intro-copy">
+          <p class="eyebrow">Real estate website templates</p>
+          <h1 id="catalog-title">Make a lasting<br /><em>first impression.</em></h1>
+          <p>Choose a design, make it yours, and give your AI agent a ready-to-use brief to build your site.</p>
+          <div class="intro-actions">
+            <a class="action action-primary" href="#templates">Explore templates <Arrow direction="down" /></a>
+            <a class="quiet-link" href={starterPath} download>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>
+              Download starter
+            </a>
+          </div>
+        </div>
+        <Showcase />
+      </div>
+    </section>
+
+    <section class="catalog-workspace" id="templates" aria-labelledby="templates-title" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="templates-title">Template studio</h2>
+          <div class="preview-tools">
+            <div class="page-toggle" aria-label="Preview page" role="group">
+              {realtorPages.map((page) => (
+                <button type="button" data-demo-page={page} aria-controls="website-preview" aria-pressed={page === "home" ? "true" : "false"}>{page[0].toUpperCase() + page.slice(1)}</button>
+              ))}
+            </div>
+            <div class="device-toggle" aria-label="Preview size" role="group">
+              <button type="button" data-device="desktop" aria-controls="website-preview" aria-pressed="true"><span class="icon icon-desktop" aria-hidden="true"></span> Desktop</button>
+              <button type="button" data-device="mobile" aria-controls="website-preview" aria-pressed="false"><span class="icon icon-mobile" aria-hidden="true"></span> Mobile</button>
+            </div>
+          </div>
+          <div class="grok-handoff">
+            <a class="action action-grok" href={grokBotUrl} target="_blank" rel="noopener" aria-describedby="grok-design-note">
+              Add to Grok Bot <Arrow direction="out" />
+            </a>
+            <p id="grok-design-note" aria-live="polite" aria-atomic="true">When the bot asks, reply <strong data-grok-design>{initial.name}</strong>.</p>
+          </div>
+        </div>
+        <div class="studio-grid">
+          <div class="preview-pane">
+            <a class="skip-link" href="#design-controls">Skip preview and go to design controls</a>
+            <div class="preview-caption">
+              <span><span class="live-dot" aria-hidden="true"></span> <span data-preview-caption>Live desktop preview</span></span>
+              <a href={initialPath} target="_blank" rel="noopener" data-open-preview>Open full demo <span class="visually-hidden">(opens in a new tab)</span><Arrow direction="out" /></a>
+            </div>
+            <div class="preview-stage" data-preview-stage data-device="desktop">
+              <div class="preview-device">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="address-pill"><i></i><span data-preview-address-label>dwell.agent</span></span>
+                </div>
+                <div class="frame-viewport" data-frame-viewport>
+                  <iframe id="website-preview" src={initialPath} title="Dwell home website preview" data-preview-frame></iframe>
+                </div>
+              </div>
+            </div>
+            <div class="mobile-picker">
+              <button type="button" data-showcase-step="-1" aria-label="Previous studio template"><Arrow direction="left"/></button>
+              <span data-studio-title>{initial.name}</span>
+              <button type="button" data-showcase-step="1" aria-label="Next studio template"><Arrow /></button>
+            </div>
+            <p class="visually-hidden" data-preview-status role="status"></p>
+          </div>
+          <aside class="studio-controls" id="design-controls" aria-label="Design controls" tabindex="-1">
+            <div class="control-tabs" role="group" aria-label="Design panel">
+              <button type="button" data-panel-tab="layouts" aria-controls="layout-panel" aria-pressed="true">Templates</button>
+              <button type="button" data-panel-tab="custom" aria-controls="customize-panel" aria-pressed="false">Customize</button>
+            </div>
+            <div class="control-pane" id="layout-panel" data-panel="layouts">
+              <div class="theme-list" role="group" aria-label="Choose a template">
+                {templateList.map(([id, theme], index) => (
+                  <button type="button" class="theme-option" data-template={id} aria-controls="website-preview" aria-pressed={index === 0 ? "true" : "false"}>
+                    <img src={sitePath(`/demo-assets/${id}-thumb.webp`)} width="72" height="52" alt="" loading="lazy" />
+                    <span><strong>{theme.name}</strong><small>{theme.style}</small></span>
+                    <span class="radio-mark" aria-hidden="true"></span>
+                  </button>
+                ))}
+              </div>
+              <div class="theme-detail">
+                <p data-theme-description>{initial.description}</p>
+                <div class="swatches" aria-hidden="true">
+                  {(["background", "ink", "accent"] as const).map((color) =>
+                    <span data-color-swatch={color} style={{ backgroundColor: initial.brand[color] }} title={initial.brand[color]} />
+                  )}
+                </div>
+              </div>
+              <button class="action action-primary studio-action" data-start-customize>Customize template <Arrow /></button>
+            </div>
+            <form class="control-pane customize-pane" id="customize-panel" data-panel="custom" data-customize hidden>
+              <fieldset>
+                <legend>Color palette</legend>
+                <div class="color-fields">
+                  <label>Background <input name="background" type="color" value={initial.brand.background} /></label>
+                  <label>Text <input name="ink" type="color" value={initial.brand.ink} /></label>
+                  <label>Accent <input name="accent" type="color" value={initial.brand.accent} /></label>
+                </div>
+                <p class="field-note" data-contrast role="status"></p>
+              </fieldset>
+              <label class="form-field">Display type
+                <select name="font">
+                  {Object.entries(fonts).map(([id, font]) => <option value={id}>{font.label}</option>)}
+                </select>
+              </label>
+              <details class="profile-fields">
+                <summary>Business details <small>Optional</small></summary>
+                <div class="profile-inputs">
+                  <label class="form-field">Name <input name="name" autocomplete="name" /></label>
+                  <label class="form-field">Brokerage <input name="brokerage" autocomplete="organization" /></label>
+                  <label class="form-field">Email <input name="email" type="email" autocomplete="email" /></label>
+                  <label class="form-field">Phone <input name="phone" type="tel" autocomplete="tel" /></label>
+                  <label class="form-field">License <input name="license" /></label>
+                  <label class="form-field">Public office address <input name="address" autocomplete="street-address" /></label>
+                  <label class="form-field">Service area <input name="market" /></label>
+                  <label class="form-field">Website URL <input name="siteUrl" type="url" placeholder="https://yourdomain.com" /></label>
+                  <label class="form-field">Design reference <textarea name="designReference" rows="2" placeholder="A URL or a few details you like"></textarea></label>
+                </div>
+              </details>
+              <button type="button" class="action action-primary studio-action" aria-haspopup="dialog" aria-controls="setup-prompt" data-open-prompt>Get my setup prompt</button>
+              <button type="button" class="text-button" data-reset-brand>Reset template styling</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup-section wrap" id="how-it-works" aria-labelledby="setup-title" tabindex="-1">
+      <h2 id="setup-title">From first draft to live site</h2>
+      <div class="setup-grid">
+        {steps.map((step) => (
+          <article>
+            <span class={`step-symbol step-${step.icon}`} aria-hidden="true"><i></i></span>
+            <h3>{step.title}</h3>
+            <p>{step.detail}</p>
+          </article>
+        ))}
+      </div>
+      <div class="setup-actions">
+        <button class="action action-primary" aria-haspopup="dialog" aria-controls="setup-prompt" data-open-prompt>Get setup prompt <Arrow direction="out" /></button>
+        <a class="action action-outline" href={starterPath} download>Download Astro starter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="catalog-footer">
+    <div class="wrap">
+      <a class="catalog-logo" href={sitePath("/")} aria-label="Agent Sites home">
+        <BrandMark template="studio" />Agent Sites
+      </a>
+      <a href={starterPath} download>Astro starter</a>
+    </div>
+  </footer>
+
+  <dialog class="prompt-dialog" id="setup-prompt" aria-labelledby="prompt-title" aria-describedby="prompt-description" data-prompt-dialog>
+    <div class="dialog-heading">
+      <div>
+        <h2 id="prompt-title">Set up with your agent</h2>
+        <p id="prompt-description">Tell Grok Bot the design name, or paste this prompt to include your custom settings. If you use another coding agent, open the Astro starter there first.</p>
+      </div>
+      <form method="dialog"><button type="submit" class="close-dialog" aria-label="Close setup prompt" autofocus>×</button></form>
+    </div>
+    <label class="form-field">Setup prompt<textarea rows="10" readonly data-prompt-text></textarea></label>
+    <p class="field-note" data-copy-status role="status"></p>
+    <div class="dialog-actions">
+      <button type="button" class="action action-primary" data-copy-prompt>Copy setup prompt</button>
+      <a class="action action-grok" href={grokBotUrl} target="_blank" rel="noopener">
+        Add to Grok Bot <Arrow direction="out" />
+      </a>
+      <button type="button" class="action action-outline" data-download-prompt>Download prompt</button>
+      <a href={starterPath} download>Download Astro starter</a>
+    </div>
+  </dialog>
+</div>
+<script>
+  import { buttonText, contrastRatio, themes, type Brand, type Theme } from "../lib/themes";
+  import { setupPrompt } from "../lib/handoff";
+  import { realtorPages, realtorPath, type RealtorPage } from "../lib/services";
+
+  const frame = document.querySelector<HTMLIFrameElement>("[data-preview-frame]")!;
+  const viewport = document.querySelector<HTMLElement>("[data-frame-viewport]")!;
+  const stage = document.querySelector<HTMLElement>("[data-preview-stage]")!;
+  const custom = document.querySelector<HTMLFormElement>("[data-customize]")!;
+  const dialog = document.querySelector<HTMLDialogElement>("[data-prompt-dialog]")!;
+  const promptBox = document.querySelector<HTMLTextAreaElement>("[data-prompt-text]")!;
+  const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]")!;
+  const warning = document.querySelector<HTMLElement>("[data-contrast]")!;
+  const openPreview = document.querySelector<HTMLAnchorElement>("[data-open-preview]")!;
+  const previewStatus = document.querySelector<HTMLElement>("[data-preview-status]")!;
+  let promptTrigger: HTMLButtonElement | undefined;
+  let template: Theme = "dwell";
+  let device = "desktop";
+  let page: RealtorPage = "home";
+  const pageButtons = document.querySelectorAll<HTMLButtonElement>("button[data-demo-page]");
+  const deviceButtons = document.querySelectorAll<HTMLButtonElement>("button[data-device]");
+  const templateButtons = document.querySelectorAll<HTMLButtonElement>("button[data-template]");
+
+  function field(name: string) {
+    return (custom.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value.trim();
+  }
+
+  function currentBrief() {
+    const background = field("background");
+    const ink = field("ink");
+    const contrastOk = contrastRatio(background, ink) >= 4.5;
+    const message = contrastOk ? "" : "Text contrast is low. The preview and prompt use a readable text color.";
+    if (warning.textContent !== message) warning.textContent = message;
+
+    return {
+      template,
+      brand: {
+        background,
+        ink: contrastOk ? ink : buttonText(background),
+        accent: field("accent"),
+        font: field("font") as Brand["font"],
+      },
+      profile: {
+        name: field("name"), brokerage: field("brokerage"), phone: field("phone"),
+        email: field("email"), license: field("license"), address: field("address"), market: field("market"),
+      },
+      siteUrl: field("siteUrl"),
+      designReference: field("designReference"),
+    };
+  }
+
+  function updatePreview() {
+    const { brand, profile } = currentBrief();
+    frame.contentWindow?.postMessage({ type: "agent-sites-preview", brand, profile }, window.location.origin);
+  }
+
+  function resetBrand() {
+    for (const [key, value] of Object.entries(themes[template].brand)) {
+      (custom.elements.namedItem(key) as HTMLInputElement | HTMLSelectElement).value = value;
+      const swatch = document.querySelector<HTMLElement>(`[data-color-swatch="${key}"]`);
+      if (swatch) {
+        swatch.style.backgroundColor = value;
+        swatch.title = value;
+      }
+    }
+    updatePreview();
+  }
+
+  function resizeFrame() {
+    const width = device === "desktop" ? 1100 : 390;
+    const scale = viewport.clientWidth / width;
+    if (!scale) return;
+    frame.style.width = width + "px";
+    frame.style.height = Math.round(viewport.clientHeight / scale) + "px";
+    frame.style.transform = `scale(${scale})`;
+  }
+
+  function updatePreviewControls() {
+    const theme = themes[template];
+    const route = realtorPath(page, template);
+    pageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.demoPage === page)));
+    document.querySelector("[data-preview-address-label]")!.textContent = template + ".agent" + (page === "home" ? "" : "/" + page);
+    frame.title = `${theme.name} ${page} website preview`;
+    openPreview.href = route;
+    return route;
+  }
+
+  function selectPage(next: RealtorPage) {
+    page = next;
+    const route = updatePreviewControls();
+    if (frame.contentDocument?.location.pathname !== route) frame.contentWindow?.location.replace(route);
+  }
+
+  const featured = document.querySelectorAll<HTMLAnchorElement>("[data-featured-page]");
+  const rig = document.querySelector<HTMLElement>(".device-rig")!;
+  function selectTemplate(next: Theme, direction = 1) {
+    if (next === template) return;
+    template = next;
+    const theme = themes[template];
+    rig.dataset.design = template;
+    templateButtons.forEach(option => option.setAttribute("aria-pressed", String(option.dataset.template === template)));
+    document.querySelector("[data-theme-description]")!.textContent = theme.description;
+    document.querySelector("[data-featured-title]")!.textContent = theme.name;
+    document.querySelector("[data-studio-title]")!.textContent = theme.name;
+    document.querySelector("[data-grok-design]")!.textContent = theme.name;
+    document.querySelector("[data-featured-style]")!.textContent = theme.style;
+    featured.forEach(link => {
+      link.href = realtorPath(link.dataset.featuredPage as RealtorPage, template);
+      link.querySelector("iframe")!.contentWindow?.location.replace(link.href);
+    });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rig.animate([
+        { translate: "0", opacity: 1 },
+        { translate: (-direction * 6) + "% 0 -90px", opacity: .4, offset: .3 },
+        { translate: "0", opacity: 1 }
+      ], { duration: 660, easing: "ease-in-out" });
+    }
+    selectPage(page);
+    resetBrand();
+  }
+
+  templateButtons.forEach(button => button.addEventListener("click", () => selectTemplate(button.dataset.template as Theme)));
+  document.querySelectorAll<HTMLButtonElement>("[data-showcase-step]").forEach(button => {
+    button.addEventListener("click", () => {
+      const step = Number(button.dataset.showcaseStep);
+      const choices = Object.keys(themes) as Theme[];
+      const index = (choices.indexOf(template) + step + choices.length) % choices.length;
+      selectTemplate(choices[index], step);
+    });
+  });
+
+  pageButtons.forEach((button) => button.addEventListener("click", () => selectPage(button.dataset.demoPage as RealtorPage)));
+
+  function announcePreview() {
+    const message = `${frame.title} at ${device} size.`;
+    if (previewStatus.textContent !== message) previewStatus.textContent = message;
+  }
+
+  function selectDevice(next: string) {
+    device = next;
+    stage.dataset.device = device;
+    deviceButtons.forEach((choice) => choice.setAttribute("aria-pressed", String(choice.dataset.device === device)));
+    document.querySelector("[data-preview-caption]")!.textContent = `Live ${device} preview`;
+    announcePreview();
+    resizeFrame();
+  }
+
+  deviceButtons.forEach((button) => button.addEventListener("click", () => selectDevice(button.dataset.device!)));
+
+  const studio = document.querySelector<HTMLElement>("#templates")!;
+  featured.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      selectPage(link.dataset.featuredPage as RealtorPage);
+      if (window.location.hash !== "#templates") history.pushState(null, "", "#templates");
+      studio.focus({ preventScroll: true });
+      studio.scrollIntoView();
+      selectDevice(link.dataset.featuredDevice!);
+    });
+  });
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-panel-tab]");
+
+  function selectPanel(panel: string) {
+    tabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab.dataset.panelTab === panel)));
+    document.querySelectorAll<HTMLElement>("[data-panel]").forEach((pane) => {
+      pane.hidden = pane.dataset.panel !== panel;
+    });
+  }
+
+  tabs.forEach((tab) => tab.addEventListener("click", () => selectPanel(tab.dataset.panelTab!)));
+  document.querySelector("[data-start-customize]")!.addEventListener("click", () => {
+    selectPanel("custom");
+    custom.querySelector<HTMLInputElement>("input")?.focus();
+  });
+  document.querySelector("[data-reset-brand]")!.addEventListener("click", resetBrand);
+  document.querySelectorAll<HTMLButtonElement>("[data-open-prompt]").forEach((button) => button.addEventListener("click", () => {
+    promptTrigger = button;
+    promptBox.value = setupPrompt(currentBrief());
+    copyStatus.textContent = "";
+    dialog.showModal();
+  }));
+  dialog.addEventListener("close", () => promptTrigger?.focus());
+
+  document.querySelector("[data-copy-prompt]")!.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(promptBox.value);
+      copyStatus.textContent = "Setup prompt copied.";
+    } catch {
+      promptBox.focus();
+      promptBox.select();
+      copyStatus.textContent = "Prompt selected. Use your device’s copy command.";
+    }
+  });
+
+  document.querySelector("[data-download-prompt]")!.addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([promptBox.value], { type: "text/plain;charset=utf-8" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "agent-sites-setup.txt";
+    anchor.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  custom.addEventListener("input", updatePreview);
+  custom.addEventListener("submit", (event) => event.preventDefault());
+  frame.addEventListener("load", () => {
+    const path = frame.contentDocument?.location.pathname;
+    const next = realtorPages.find((candidate) => realtorPath(candidate, template) === path);
+    if (next) {
+      page = next;
+      updatePreviewControls();
+    } else if (path?.startsWith(realtorPath("journal", template))) {
+      page = "journal";
+      updatePreviewControls();
+      openPreview.href = path;
+      frame.title = `${themes[template].name} journal article preview`;
+    }
+    updatePreview();
+    announcePreview();
+  });
+  new ResizeObserver(resizeFrame).observe(viewport);
+  if (window.matchMedia("(max-width: 650px)").matches) selectDevice("mobile");
+  resetBrand();
+</script>

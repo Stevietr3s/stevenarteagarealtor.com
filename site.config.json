@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "mode": "catalog",
+  "indexable": false,
+  "siteUrl": "",
+  "template": "dwell",
+  "brand": {},
+  "profile": {
+    "name": "",
+    "brokerage": "",
+    "phone": "",
+    "email": "",
+    "license": "",
+    "address": "",
+    "market": "",
+    "bio": "",
+    "disclosures": []
+  },
+  "about": {},
+  "services": {},
+  "seo": {},
+  "hero": {
+    "headline": "",
+    "summary": "",
+    "image": "",
+    "alt": ""
+  }
+}

@@ -1,0 +1,17 @@
+<svg class="waves" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+  {[0,1,2].map((index) => (
+    <path fill="currentColor" d="M0 0H4320V58Q3960 127 3600 58T2880 58T2160 58T1440 58T720 58T0 58Z" transform={`translate(${index * -240} ${index * -11})`} />
+  ))}
+</svg>
+<style>
+.waves { display: block; position: absolute; inset: -1px 0 auto; height: clamp(46px, 6vw, 105px); width: 100%; color: var(--site-bg); overflow: hidden; }
+.waves path:nth-child(1) { opacity: .36; }
+.waves path:nth-child(2) { opacity: .66; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .waves path { animation: tide 18s linear infinite; }
+  .waves path:nth-child(2) { animation-duration: 25s; animation-direction: reverse; }
+  .waves path:nth-child(3) { animation-duration: 35s; }
+}
+@keyframes tide { from { translate: -100% 0; } to { translate: 0 0; } }
+</style>

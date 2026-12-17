@@ -1,0 +1,37 @@
+<script>
+  import { contrastRatio, brandVariables, buttonText, fonts, type Brand } from "../lib/themes";
+
+  const root = document.querySelector<HTMLElement>(".realtor");
+  const original = new Map<Element, string>();
+  const keys = ["name", "brokerage", "market", "license", "address", "number", "email"] as const;
+  for (const key of keys) {
+    document.querySelectorAll(`[data-preview-${key}]`).forEach((element) => original.set(element, element.textContent ?? ""));
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== window.location.origin || event.source !== window.parent || event.data?.type !== "agent-sites-preview" || !root) return;
+    const { brand, profile } = event.data as { brand: Brand; profile: Record<string, string> };
+    if (!brand || !profile || ![brand.background, brand.ink, brand.accent].every(
+      (value) => typeof value === "string" && /^#[\da-f]{6}$/i.test(value),
+    ) || !Object.hasOwn(fonts, brand.font)) return;
+
+    const ink = contrastRatio(brand.background, brand.ink) >= 4.5 ? brand.ink : buttonText(brand.background);
+    for (const [property, value] of Object.entries(brandVariables({ ...brand, ink }))) {
+      root.style.setProperty(property, value);
+    }
+
+    for (const key of keys) {
+      const input = profile[key === "number" ? "phone" : key];
+      const value = typeof input === "string" ? input.trim() : "";
+      document.querySelectorAll<HTMLElement>(`[data-preview-${key}]`).forEach((element) => {
+        element.textContent = (key === "license" && value ? `License ${value}` : value) || original.get(element) || "";
+        if (["license", "brokerage", "address"].includes(key)) element.hidden = !element.textContent;
+        if (element instanceof HTMLAnchorElement && key === "email") {
+          element.hidden = !value;
+          if (value) element.href = "mailto:" + value;
+          else element.removeAttribute("href");
+        }
+      });
+    }
+  });
+</script>

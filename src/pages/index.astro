@@ -1,0 +1,25 @@
+---
+import Catalog from "../components/Catalog.astro";
+import RealtorShell from "../components/RealtorShell.astro";
+import RealtorHome from "../components/RealtorHome.astro";
+import Page from "../layouts/Page.astro";
+import { brandFor, isCatalog, site } from "../lib/site";
+import { homeStructuredData, pageMetadata } from "../lib/seo";
+
+const { profile, hero, template } = site;
+const metadata = pageMetadata("home", {
+  title: `Real Estate in ${profile.market} | ${profile.name}`,
+  description: hero.summary,
+});
+---
+{isCatalog ? (
+  <Page title="Agent Sites | Real estate website templates" description="Preview and personalize Astro templates for real estate agents. Create a setup prompt for your coding agent." privatePage>
+    <Catalog />
+  </Page>
+) : (
+  <Page {...metadata} image={hero.image} imageAlt={hero.alt} structuredData={homeStructuredData()}>
+    <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} page="home">
+      <RealtorHome {template} {profile} {hero} services={site.services} about={site.about} />
+    </RealtorShell>
+  </Page>
+)}

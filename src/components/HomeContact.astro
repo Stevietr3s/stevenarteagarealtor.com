@@ -1,0 +1,38 @@
+---
+import CallLink from "./CallLink.astro";
+import RealtorImage from "./RealtorImage.astro";
+import type { Photo } from "../lib/services";
+import type { Profile } from "../lib/site";
+
+const { profile, photo, preview } = Astro.props as { profile: Profile; photo: Photo; preview: boolean };
+---
+<section id="contact" class="home-contact" aria-labelledby="home-contact-title" tabindex="-1">
+  <div class="home-contact-photo" aria-hidden="true">
+    <RealtorImage {photo} sizes="100vw" decorative />
+  </div>
+  <div class="home-contact-layout realtor-width">
+    <div class="home-contact-main">
+      <p class="realtor-kicker">Let’s talk</p>
+      <h2 id="home-contact-title">What would a better move look like?</h2>
+      <p>Tell me what you’re hoping to change and what’s making the decision hard. We’ll sort out what you need to know and decide what to do next.</p>
+      {preview ? (
+        <div class="home-demo-phone">
+          <span data-preview-number>{profile.phone}</span>
+          <small>Sample contact</small>
+        </div>
+      ) : <CallLink name={profile.name} phone={profile.phone} class="realtor-button" showNumber />}
+    </div>
+    <div class="home-contact-aside">
+      <h3>On our first call</h3>
+      <ol aria-label="What we’ll talk about on the first call">
+        <li>What you want from the move</li>
+        <li>What could affect your timing</li>
+        <li>One practical next step</li>
+      </ol>
+      <div class="home-contact-details">
+        <a href={profile.email ? `mailto:${profile.email}` : undefined} hidden={!profile.email} data-preview-email>{profile.email}</a>
+        <p data-preview-address hidden={!profile.address}>{profile.address}</p>
+      </div>
+    </div>
+  </div>
+</section>

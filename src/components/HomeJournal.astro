@@ -1,0 +1,22 @@
+---
+import { journalEntries, journalGuides } from "../lib/blog";
+import { realtorPath } from "../lib/services";
+import type { Theme } from "../lib/themes";
+import JournalCards from "./JournalCards.astro";
+
+const { demo } = Astro.props as { demo?: Theme };
+const articles = (await journalEntries(demo)).slice(0, 3);
+const entries = articles.length > 0 ? articles : journalGuides(demo);
+---
+<section id="journal" class="home-journal" aria-labelledby="home-journal-title">
+  <div class="realtor-width">
+    <div class="home-journal-header">
+      <div>
+        <p class="realtor-kicker">{articles.length ? "The journal" : "Guides & journal"}</p>
+        <h2 id="home-journal-title">Advice for your next move.</h2>
+      </div>
+      <a href={realtorPath("journal", demo)} class="home-text-link">View the journal <span aria-hidden="true">↗</span></a>
+    </div>
+    <JournalCards {entries} featured={articles.length > 0} />
+  </div>
+</section>

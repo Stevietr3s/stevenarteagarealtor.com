@@ -1,0 +1,51 @@
+---
+import "../styles/home-stories.css";
+import { journalEntries, journalGuides, type JournalEntry } from "../lib/blog";
+import { realtorPath } from "../lib/services";
+import type { Profile } from "../lib/site";
+import type { Theme } from "../lib/themes";
+import BrandMark from "./BrandMark.astro";
+import { site } from "../lib/site";
+import CallLink from "./CallLink.astro";
+import JournalCards from "./JournalCards.astro";
+
+const { profile, demo, articles = await journalEntries(demo) } = Astro.props as {
+  profile: Profile;
+  demo?: Theme;
+  articles?: JournalEntry[];
+};
+const template = demo ?? site.template;
+const entries = articles.length > 0 ? articles : journalGuides(demo);
+---
+<section class="journal-page" aria-labelledby="journal-page-title">
+  <header class="journal-page-header">
+    <div class="realtor-width">
+      <div>
+        {(template === "juniper" || template === "grove" || template === "tide") && <BrandMark {template} />}
+        <p class="realtor-kicker" data-preview-market>{profile.market}</p>
+        <h1 id="journal-page-title">Real estate <em>journal</em></h1>
+      </div>
+      <p>{articles.length
+        ? "Practical advice for buying, selling, and deciding what makes sense for your next move."
+        : "Start with the buying and selling guides to see what a move could look like."}</p>
+    </div>
+  </header>
+  <div class="journal-page-entries realtor-width">
+    <JournalCards {entries} archive />
+  </div>
+  <aside class="journal-page-contact" aria-labelledby="journal-contact-title">
+    <div class="realtor-width">
+      <div>
+        <h2 id="journal-contact-title">Have a question about your move?</h2>
+        <p>Tell me what you’re weighing and we can talk through a practical next step.</p>
+      </div>
+      <CallLink
+        class="realtor-button"
+        name={profile.name}
+        phone={profile.phone}
+        preview={!!demo}
+        previewHref={realtorPath("home", demo) + "#contact"}
+      />
+    </div>
+  </aside>
+</section>

@@ -1,0 +1,42 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import RealtorShell from "../../components/RealtorShell.astro";
+import JournalIndex from "../../components/JournalIndex.astro";
+import RealtorArticle from "../../components/RealtorArticle.astro";
+import { journalEntries, publishedPosts } from "../../lib/blog";
+import { articleStructuredData, pageMetadata } from "../../lib/seo";
+import { realtorPath } from "../../lib/services";
+import { brandFor, isCatalog, site } from "../../lib/site";
+
+export async function getStaticPaths() {
+  if (isCatalog) return [];
+  const posts = await publishedPosts();
+  return [
+    { params: { slug: undefined } },
+    ...posts.map((post) => ({ params: { slug: post.id }, props: { post } })),
+  ];
+}
+
+const { post } = Astro.props as { post?: CollectionEntry<"posts"> };
+const { profile, hero, template } = site;
+const data = post?.data;
+const articles = post ? undefined : await journalEntries();
+const metadata = data ? { title: `${data.title} | ${profile.name}`, description: data.description } : pageMetadata("journal", {
+  title: `${profile.market} Real Estate Journal | ${profile.name}`,
+  description: `Explore real estate articles and guides for buying and selling a home in ${profile.market}, written by ${profile.name}.`,
+});
+const image = data?.cover ?? hero;
+const Content = post ? (await render(post)).Content : undefined;
+const structuredData = post && data?.publishedAt ? articleStructuredData({ ...data, slug: post.id, publishedAt: data.publishedAt }) : undefined;
+---
+<Page {...metadata} image={image.image} imageAlt={image.alt} article={data?.publishedAt} updatedAt={data?.updatedAt} noindex={articles?.length === 0} {structuredData}>
+  <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} page={post ? undefined : "journal"}>
+    {!post && <JournalIndex {profile} {articles} />}
+    {Content && data && (
+      <RealtorArticle {...data} author={profile.name} authorLink={realtorPath("about")} journalLink={realtorPath("journal")}>
+        <Content />
+      </RealtorArticle>
+    )}
+  </RealtorShell>
+</Page>

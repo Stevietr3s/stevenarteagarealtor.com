@@ -1,0 +1,124 @@
+---
+import type { Profile } from "../lib/site";
+import type { Theme } from "../lib/themes";
+import { servicePhotos, type Photo, type ServiceOverrides, type Service } from "../lib/services";
+import CallLink from "./CallLink.astro";
+import Arrow from "./Arrow.astro";
+import BrandMark from "./BrandMark.astro";
+import RealtorImage from "./RealtorImage.astro";
+import Botanical from "./Botanical.astro";
+import Waves from "./Waves.astro";
+import "../styles/heroes.css";
+
+interface Props {
+  template: Theme;
+  profile: Profile;
+  hero: Photo & { headline: string; summary: string };
+  demo?: Theme;
+  services?: Partial<Record<Service, ServiceOverrides>>;
+}
+
+const { template, profile, hero, demo, services } = Astro.props;
+const sources = demo ? servicePhotos : services;
+const photos: Photo[] = [hero];
+if (template === "grove" || template === "dwell") {
+  for (const photo of [sources?.sellers?.detail ?? sources?.sellers?.hero, sources?.buyers?.detail ?? sources?.buyers?.hero]) {
+    if (photo && !photos.some(({image}) => image === photo.image)) photos.push(photo);
+  }
+}
+const sizes = template === "dwell" ? "max(100vw, 145svh)" : template === "grove" || template === "juniper" ? "(max-width: 700px) 130vw, 62vw" : "max(100vw, 60svh)";
+const words = hero.headline.split(/\s+/);
+const emphasisLength = { dwell: 2, juniper: 2, form: 1, grove: 1, tide: 2 }[template];
+const split = words.length - Math.min(Math.ceil(words.length / 2), emphasisLength);
+const opening = words.slice(0, split).join(" ");
+const ending = words.slice(split).join(" ");
+---
+<section class="realtor-hero" aria-labelledby="realtor-hero-title">
+  <div class="realtor-hero-inner">
+    <p class="realtor-kicker"><span data-preview-market>{profile.market}</span></p>
+    <h1 id="realtor-hero-title">{opening && opening + " "}<em>{ending}</em></h1>
+    <div class="hero-summary">
+      <p>{hero.summary}</p>
+      <CallLink name={profile.name} phone={profile.phone} preview={!!demo} class="realtor-button" />
+    </div>
+  </div>
+  <div class="hero-art" data-perspective={template === "grove" || undefined}>
+    <div class="hero-photos">
+      {photos.map((photo, i) => (
+        <div class="hero-photo" data-position={i} aria-hidden={i !== 0 ? "true" : undefined}>
+          <RealtorImage {photo} {sizes} priority={i === 0} />
+        </div>
+      ))}
+    </div>
+    {template === "juniper" && <Botanical />}
+    {template === "grove" && (
+      <div class="grove-stamp" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="stamp-orbit" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0" /></defs>
+          <text fill="currentColor" font-size="9" letter-spacing="1.9" font-weight="700"><textPath href="#stamp-orbit" textLength="231">REAL ESTATE • LOCAL GUIDE • </textPath></text>
+        </svg>
+        <BrandMark {template} />
+      </div>
+    )}
+    {template === "tide" && <Waves />}
+  </div>
+  {(template === "dwell" || template === "form") && (
+    <a class="hero-explore" href="#services"><Arrow direction="down" /><span>Explore services</span></a>
+  )}
+  {photos.length > 1 && (
+    <div class="gallery-controls" role="group" aria-label="Home photography" hidden>
+      <span class="gallery-count" aria-hidden="true"><span data-slide>01</span><span class="gallery-track"></span>0{photos.length}</span>
+      <button type="button" data-step="-1" aria-label="Previous photo"><Arrow direction="left" /></button>
+      <button type="button" data-step="1" aria-label="Next photo"><Arrow /></button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+  )}
+</section>
+<script>
+  import { addPerspective } from "../lib/perspective";
+  const hero = document.querySelector<HTMLElement>(".realtor-hero")!;
+  const art = hero.querySelector<HTMLElement>(".hero-art")!;
+  if (art.hasAttribute("data-perspective")) addPerspective(art);
+  const controls = hero.querySelector<HTMLElement>(".gallery-controls");
+  if (controls) {
+    const status = controls.querySelector<HTMLElement>("[role=status]")!;
+    const current = controls.querySelector<HTMLElement>("[data-slide]")!;
+    const photos = [...art.querySelectorAll<HTMLElement>(".hero-photo")];
+    const count = photos.length;
+    let index = 0;
+    controls.hidden = false;
+    controls.style.setProperty("--count", String(count));
+
+    const advance = (step: number) => {
+      index = (index + step + count) % count;
+      photos.forEach((photo, i) => {
+        photo.dataset.position = String((i - index + count) % count);
+        photo.setAttribute("aria-hidden", String(i !== index));
+      });
+      const label = photos[index].querySelector("img")!.alt;
+      status.textContent = `Photo ${index + 1} of ${count}. ${label}`;
+      current.textContent = String(index + 1).padStart(2,"0");
+      controls.style.setProperty("--index", String(index));
+    };
+    for (const button of controls.querySelectorAll<HTMLButtonElement>("button")) {
+      button.addEventListener("click", () => advance(Number(button.dataset.step)));
+    }
+    controls.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        advance(event.key === "ArrowRight" ? 1 : -1);
+      }
+    });
+    let start: Touch | undefined;
+    art.addEventListener("touchstart", event => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, {passive:true});
+    art.addEventListener("touchend", event => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(45, Math.abs(end.clientY - start.clientY) * 1.5)) advance(dx < 0 ? 1 : -1);
+      start = undefined;
+    });
+  }
+</script>

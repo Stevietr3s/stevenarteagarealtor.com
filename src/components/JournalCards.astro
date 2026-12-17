@@ -1,0 +1,38 @@
+---
+import { publicationDate, type JournalEntry } from "../lib/blog";
+import RealtorImage from "./RealtorImage.astro";
+
+interface Props {
+  entries: JournalEntry[];
+  featured?: boolean;
+  archive?: boolean;
+}
+
+const { entries, featured = false, archive = false } = Astro.props;
+const Heading = archive ? "h2" : "h3";
+---
+<div class:list={[
+  "home-journal-grid",
+  archive && "journal-archive-grid",
+  featured && entries.length > 2 && "home-journal-grid-featured",
+  entries.length === 1 && "home-journal-grid-single",
+]}>
+  {entries.map((entry, index) => (
+    <article class:list={["home-journal-entry", featured && index === 0 && "home-journal-featured", entry.cover && "home-journal-illustrated"]}>
+      <a href={entry.href}>
+        {entry.cover && <div class="home-journal-image"><RealtorImage photo={entry.cover} sizes="(max-width: 650px) 90vw, 44vw" maxWidth={1280} /></div>}
+        <div class="home-journal-copy">
+          {(entry.category || entry.date) && (
+            <div class="home-journal-meta">
+              {entry.category && <span>{entry.category}</span>}
+              {entry.date && <time datetime={entry.date.toISOString()}>{publicationDate.format(entry.date)}</time>}
+            </div>
+          )}
+          <Heading>{entry.title}</Heading>
+          <p>{entry.description}</p>
+          <span class="home-journal-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </article>
+  ))}
+</div>

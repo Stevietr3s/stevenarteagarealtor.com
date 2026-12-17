@@ -1,0 +1,27 @@
+---
+import { getImage } from "astro:assets";
+import { photoAsset } from "../lib/photo-assets";
+import type { Photo } from "../lib/services";
+
+interface Props {
+  photo: Photo;
+  sizes: string;
+  maxWidth?: number;
+  class?: string;
+  priority?: boolean;
+  decorative?: boolean;
+}
+
+const { photo, sizes, maxWidth = 1920, class: className, priority, decorative } = Astro.props;
+const src = await photoAsset(photo.image);
+const width = Math.min(src.width, maxWidth);
+const widths = [320, 480, 640, 960, 1280, 1600].filter((candidate) => candidate < width).concat(width);
+const image = await getImage({ src, width, widths, sizes, format: "webp", priority });
+---
+<img
+  {...image.attributes}
+  src={image.src}
+  srcset={widths.length > 1 ? image.srcSet.attribute : undefined}
+  alt={decorative ? "" : photo.alt}
+  class={className}
+/>

@@ -1,0 +1,19 @@
+<svg class="botanical" viewBox="0 0 230 385" fill="none" stroke="currentColor" aria-hidden="true">
+  <defs>
+    <g id="juniper-leaf">
+      <path d="M0 0Q-32-33 1-90Q29-38 0 0Z" fill="var(--site-bg)" stroke-width="1.4"/>
+      <path d="M0 5Q-4-34 1-87"/>
+      {Array.from({length: 14}, (_, i) => {
+        const y = -i * 5;
+        const w = 12 * Math.sin((i + 2) * Math.PI / 18);
+        return <path d={`M-2 ${y-5}q${-w} -11 ${-w} -14M-2 ${y-8}q${w} -9 ${w} -13`} stroke-width=".6" />;
+      })}
+    </g>
+  </defs>
+  <g stroke-width="2">
+    <path d="M22 380Q112 302 143 177T189 68M73 322Q131 283 192 262M100 273Q88 217 59 183M128 226Q171 184 189 141M144 180Q155 137 130 81"/>
+  </g>
+  {[[62,333,-36,1.07],[65,332,78,1],[96,275,-46,.86],[124,297,18,.76],[154,279,79,.8],[170,270,37,.84],[85,223,-64,.78],[78,214,-14,.9],[124,229,-14,.91],[143,210,72,.9],[165,182,39,.84],[143,177,-38,.8],[146,131,-10,.98],[149,152,43,.82],[162,112,11,.9],[177,94,26,.9]].map(([x,y,r,s]) => (
+    <use href="#juniper-leaf" transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} />
+  ))}
+</svg>

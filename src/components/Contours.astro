@@ -1,0 +1,20 @@
+<svg class="contours" aria-hidden="true" viewBox="0 0 1440 750" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="copper">
+      <stop stop-color="#FFB67A" stop-opacity=".18" />
+      <stop offset=".27" stop-color="#FFB67A" stop-opacity=".06" />
+      <stop offset=".48" stop-color="#FF9957" stop-opacity=".5" />
+      <stop offset=".68" stop-color="#FFCFA5" />
+      <stop offset=".83" stop-color="#EF8237" stop-opacity=".7" />
+      <stop offset="1" stop-color="#FFC494" />
+    </linearGradient>
+  </defs>
+  <g stroke="url(#copper)" stroke-width=".8">
+    {Array.from({length: 59}, (_, i) => {
+      const t = i / 58;
+      return <path opacity={.8 - .71 * t} d={`M-50 ${460+220*t}
+        C250 ${850+220*t} 545 ${700-460*t} 780 ${535-130*t}
+        S1200 ${850-420*t} 1510 ${90-180*t}`} />;
+    })}
+  </g>
+</svg>

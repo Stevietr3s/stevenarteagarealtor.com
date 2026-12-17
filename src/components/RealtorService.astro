@@ -1,0 +1,113 @@
+---
+import "../styles/services.css";
+import Waves from "./Waves.astro";
+import CallLink from "./CallLink.astro";
+import RealtorImage from "./RealtorImage.astro";
+import { realtorPath, type Service, type servicePage } from "../lib/services";
+import type { Profile } from "../lib/site";
+import type { Theme } from "../lib/themes";
+
+interface Props {
+  template: Theme;
+  service: Service;
+  copy: ReturnType<typeof servicePage>;
+  profile: Profile;
+  demo?: Theme;
+}
+
+const { template, service, copy, profile, demo } = Astro.props;
+const call = { name: profile.name, phone: profile.phone, preview: !!demo };
+const alternate = service === "buyers" ? "sellers" : "buyers";
+const splitHero = template !== "tide" && !(template === "dwell" && service === "sellers");
+---
+<div class:list={["service-page", `service-${service}`]}>
+  <section class="service-hero" aria-labelledby="service-title" data-call-start>
+    <div class="service-hero-image photo-window">
+      <RealtorImage photo={copy.hero} sizes={splitHero ? "(max-width: 650px) 100vw, max(62vw, 80svh)" : "max(100vw, 100svh)"} priority />
+      {template === "tide" && <Waves />}
+    </div>
+    <div class="service-hero-copy">
+      <p class="realtor-kicker">{copy.label} <span class="service-kicker-separator" aria-hidden="true"></span> <span data-preview-market>{profile.market}</span></p>
+      <h1 id="service-title">{copy.heading}{copy.emphasis && <> <em>{copy.emphasis}</em></>}</h1>
+      <p class="service-lead">{copy.lead}</p>
+      <CallLink {...call} class="realtor-button" />
+    </div>
+  </section>
+
+  <section class="service-guide realtor-width" aria-labelledby="service-problem-title">
+    <div class="service-guide-intro">
+      <h2 id="service-problem-title">{copy.problem}</h2>
+      <p>{copy.guidance}</p>
+    </div>
+    {copy.detail && (
+      <figure class="service-detail">
+        <div class="photo-window"><RealtorImage photo={copy.detail} sizes="(max-width: 650px) 90vw, 44vw" maxWidth={1280} /></div>
+        <figcaption>{copy.guideTitle}</figcaption>
+      </figure>
+    )}
+  </section>
+
+  <section class="service-plan" aria-labelledby="service-plan-title">
+    <div class="realtor-width">
+      <p class="realtor-kicker">How it works</p>
+      <h2 id="service-plan-title">{copy.planTitle}</h2>
+      <ol role="list">
+        {copy.steps.map(([title, description], index) => (
+          <li>
+            <span class="step-count" aria-hidden="true">0{index + 1}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="service-questions realtor-width" aria-labelledby="service-questions-title">
+    <h2 id="service-questions-title">A few things you might ask.</h2>
+    <div>
+      {copy.faqs.map(([question, answer]) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="service-contact" id="contact" aria-labelledby="service-contact-title" data-call-panel tabindex="-1">
+    <div class="realtor-width">
+      <p class="realtor-kicker">The first call</p>
+      <h2 id="service-contact-title">{copy.closing}</h2>
+      <p>{copy.closingCopy}</p>
+      {demo ? (
+        <div class="service-demo-number">
+          <span data-preview-number>{profile.phone}</span>
+          <small>Sample preview</small>
+        </div>
+      ) : <CallLink {...call} class="realtor-button" showNumber />}
+    </div>
+  </section>
+
+  <div class="service-cross-link realtor-width">
+    <a href={realtorPath(alternate, demo)}>{alternate === "sellers" ? "Also selling a home?" : "Also buying a home?"}</a>
+  </div>
+  <div class="service-mobile-call is-docked-away">
+    <CallLink {...call} class="realtor-button" compact />
+  </div>
+</div>
+<script>
+  const dock = document.querySelector(".service-mobile-call");
+  const sections = document.querySelectorAll("[data-call-start], [data-call-panel]");
+  if (dock && "IntersectionObserver" in window) {
+    const visibleSections = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= 0.3) visibleSections.add(entry.target);
+        else visibleSections.delete(entry.target);
+      }
+      dock.classList.toggle("is-docked-away", visibleSections.size > 0);
+    }, { root: document, threshold: 0.3 });
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>

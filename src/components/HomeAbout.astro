@@ -1,0 +1,40 @@
+---
+import { realtorPath } from "../lib/services";
+import type { Theme } from "../lib/themes";
+import type { About, Profile } from "../lib/site";
+import RealtorImage from "./RealtorImage.astro";
+
+interface Props {
+  profile: Profile;
+  about?: About;
+  demo?: Theme;
+  standalone?: boolean;
+}
+
+const { profile, about = {}, demo, standalone = false } = Astro.props;
+const Heading = standalone ? "h1" : "h2";
+const { portrait, specialties } = about;
+---
+<section id="about" class:list={["home-about", standalone && "about-page-intro"]} aria-labelledby="home-about-title">
+  <div class:list={["home-about-grid", "realtor-width", portrait && "home-about-with-portrait"]}>
+    <div class="home-about-intro">
+      <p class="realtor-kicker">Your real estate guide</p>
+      <Heading id="home-about-title">Hi, I’m <em><span data-preview-name>{profile.name}</span>.</em></Heading>
+      {profile.bio.split(/\n\s*\n/).map((paragraph) => <p class="home-about-bio">{paragraph}</p>)}
+      <div class="home-about-identity">
+        <span data-preview-market>{profile.market}</span>
+        <span data-preview-brokerage hidden={!profile.brokerage}>{profile.brokerage}</span>
+        <span data-preview-license hidden={!profile.license}>{profile.license && `License ${profile.license}`}</span>
+      </div>
+      {!standalone && <a class="home-text-link home-about-link" href={realtorPath("about", demo)}>More about <span data-preview-name>{profile.name}</span></a>}
+    </div>
+    {portrait && <figure class="home-about-portrait">
+      <div class="home-about-image"><RealtorImage photo={portrait} sizes="(max-width: 650px) 90vw, 42vw" maxWidth={1280} priority={standalone} /></div>
+    </figure>}
+    {specialties?.length ? (
+      <dl class="home-about-specialties">
+        {specialties.map(({ title, detail }) => <div><dt>{title}</dt><dd>{detail}</dd></div>)}
+      </dl>
+    ) : null}
+  </div>
+</section>

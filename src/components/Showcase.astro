@@ -1,0 +1,41 @@
+---
+import Arrow from "./Arrow.astro";
+import { realtorPath } from "../lib/services";
+import { themes } from "../lib/themes";
+---
+<div class="showcase" role="group" aria-label="Featured templates" aria-roledescription="carousel">
+  <div class="intro-gallery">
+    <div class="device-rig">
+      <a class="intro-device desktop-screen" href={realtorPath("home","dwell")} data-featured-page="home" data-featured-device="desktop" aria-label="Preview the home page on desktop">
+        <span class="showcase-bar"><i></i><i></i><i></i></span>
+        <span class="device-glass">
+          <iframe title="Desktop example" tabindex="-1" inert aria-hidden="true" src={realtorPath("home","dwell")} width="1200" height="750"></iframe>
+        </span>
+      </a>
+      <a class="intro-device phone-screen" href={realtorPath("buyers","dwell")} data-featured-page="buyers" data-featured-device="mobile" aria-label="Preview the buyer page on mobile">
+        <span class="device-glass">
+          <iframe title="Mobile example" tabindex="-1" inert aria-hidden="true" src={realtorPath("buyers","dwell")} width="390" height="780"></iframe>
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class="showcase-picker">
+    <button type="button" data-showcase-step="-1" aria-label="Previous template"><Arrow direction="left" /></button>
+    <span role="status"><strong data-featured-title>{themes.dwell.name}</strong><span data-featured-style>{themes.dwell.style}</span></span>
+    <button type="button" data-showcase-step="1" aria-label="Next template"><Arrow /></button>
+  </div>
+</div>
+
+<script>
+  import { addPerspective } from "../lib/perspective";
+
+  const gallery = document.querySelector<HTMLElement>(".intro-gallery")!;
+  addPerspective(gallery);
+  const observer = new ResizeObserver(entries => {
+    for (const entry of entries) {
+      const frame = entry.target.querySelector("iframe")!;
+      frame.style.transform = `scale(${entry.contentRect.width / Number(frame.width)})`;
+    }
+  });
+  gallery.querySelectorAll(".device-glass").forEach(screen => observer.observe(screen));
+</script>

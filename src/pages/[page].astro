@@ -1,0 +1,32 @@
+---
+import Page from "../layouts/Page.astro";
+import RealtorShell from "../components/RealtorShell.astro";
+import RealtorService from "../components/RealtorService.astro";
+import AboutPage from "../components/AboutPage.astro";
+import { aboutStructuredData, pageMetadata, serviceStructuredData } from "../lib/seo";
+import { brandFor, isCatalog, site } from "../lib/site";
+import { serviceNames, servicePage, type Service } from "../lib/services";
+
+export function getStaticPaths() {
+  return isCatalog ? [] : ["about", ...serviceNames].map((page) => ({ params: { page } }));
+}
+
+const page = Astro.params.page as Service | "about";
+const { hero, profile, template, about } = site;
+const service = page === "about" ? undefined : page;
+const copy = service ? servicePage(service, hero, site.services[service]) : undefined;
+const metadata = pageMetadata(page, copy ? {
+  title: `${service === "buyers" ? "Buy" : "Sell"} a Home in ${profile.market} | ${profile.name}`,
+  description: `${copy.label} in ${profile.market}? ${copy.lead}`,
+} : {
+  title: `About ${profile.name} | ${profile.market} Real Estate Agent`,
+  description: profile.bio.split(/\n\s*\n/)[0],
+});
+const image = copy?.hero ?? about.portrait ?? hero;
+const structuredData = service && copy ? serviceStructuredData(service, copy.label, copy.lead) : aboutStructuredData();
+---
+<Page {...metadata} image={image.image} imageAlt={image.alt} {structuredData}>
+  <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} {page}>
+    {service && copy ? <RealtorService {template} {service} {copy} {profile} /> : <AboutPage {profile} {about} photo={hero} />}
+  </RealtorShell>
+</Page>

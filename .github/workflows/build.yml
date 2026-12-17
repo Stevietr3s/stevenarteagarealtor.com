@@ -1,0 +1,63 @@
+name: Build and validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-update:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Verify Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3
+      - name: Allow automatic security update
+        if: >-
+          steps.metadata.outputs.package-ecosystem == 'npm_and_yarn' &&
+          steps.metadata.outputs.directory == '/' &&
+          contains(fromJSON('["version-update:semver-patch","version-update:semver-minor"]'), steps.metadata.outputs.update-type)
+        run: echo 'Verified compatible npm update metadata.'
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit
+      - name: Run independent OSV audit
+        run: |
+          scanner="$RUNNER_TEMP/osv-scanner"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$scanner" \
+            https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+          echo "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8  $scanner" | sha256sum --check --strict
+          chmod +x "$scanner"
+          "$scanner" scan source --lockfile package-lock.json
+      - name: Audit npm dependencies
+        run: npm audit
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
+      - run: npm run verify
+        env:
+          SITE_PREVIEW: ${{ github.event_name == 'pull_request' && '1' || '' }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: astro-site-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+      - name: Validated base ${{ github.event.pull_request.base.sha }}
+        if: github.event_name == 'pull_request'
+        run: echo 'Build, applicable tests and security checks passed at this base.'

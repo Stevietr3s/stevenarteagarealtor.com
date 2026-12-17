@@ -1,0 +1,37 @@
+---
+import type { Photo } from "../lib/services";
+import { publicationDate } from "../lib/blog";
+import RealtorImage from "./RealtorImage.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  author: string;
+  authorLink: string;
+  journalLink: string;
+  category?: string;
+  cover?: Photo;
+  publishedAt?: Date;
+  updatedAt?: Date;
+  sourceUrls?: string[];
+}
+
+const { title, description, author, authorLink, journalLink, category, cover, publishedAt, updatedAt, sourceUrls = [] } = Astro.props;
+---
+<div class="realtor-page realtor-article">
+  <article>
+    <p class="realtor-kicker"><a href={journalLink}>Journal</a>{category && <> · {category}</>}</p>
+    <h1>{title}</h1>
+    <p class="realtor-intro">{description}</p>
+    <p>By <a href={authorLink} rel="author" data-preview-name>{author}</a>{publishedAt && <> · <time datetime={publishedAt.toISOString()}>{publicationDate.format(publishedAt)}</time></>}</p>
+    {updatedAt && <p>Updated <time datetime={updatedAt.toISOString()}>{publicationDate.format(updatedAt)}</time></p>}
+    {cover && <RealtorImage class="realtor-article-cover" photo={cover} sizes="(max-width: 780px) 86vw, 42rem" maxWidth={1600} priority />}
+    <slot />
+    {sourceUrls.length > 0 && (
+      <section class="realtor-sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <ul>{sourceUrls.map((url) => <li><a href={url}>{url}</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</div>

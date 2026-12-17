@@ -1,0 +1,35 @@
+---
+import "../styles/home-stories.css";
+import HomeAbout from "./HomeAbout.astro";
+import HomeContact from "./HomeContact.astro";
+import { realtorPath, type Photo } from "../lib/services";
+import type { Profile, About } from "../lib/site";
+import type { Theme } from "../lib/themes";
+
+interface Props {
+  profile: Profile;
+  about: About;
+  photo: Photo;
+  demo?: Theme;
+}
+
+const { profile, about, photo, demo } = Astro.props;
+---
+<HomeAbout {profile} {about} {demo} standalone />
+<section class="about-page-approach realtor-width" aria-labelledby="about-approach-title">
+  <div class="about-page-approach-intro">
+    <h2 id="about-approach-title">How I can help with your move.</h2>
+    {about.story?.split(/\n\s*\n/).map((part) => <p>{part}</p>)}
+  </div>
+  <div class="about-page-services">
+    <a href={realtorPath("buyers", demo)}>
+      <h3>Buying a home</h3>
+      <p>Build a focused search and figure out what to ask before you make an offer.</p>
+    </a>
+    <a href={realtorPath("sellers", demo)}>
+      <h3>Selling your home</h3>
+      <p>Sort out what’s worth preparing, how to think about price, and when to list.</p>
+    </a>
+  </div>
+</section>
+<HomeContact {profile} {photo} preview={!!demo} />

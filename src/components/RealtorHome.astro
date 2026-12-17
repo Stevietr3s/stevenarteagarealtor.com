@@ -1,0 +1,49 @@
+---
+import "../styles/home-stories.css";
+import { realtorPath, serviceCard, serviceNames, type Photo, type ServiceOverrides } from "../lib/services";
+import type { About, Profile } from "../lib/site";
+import type { Theme } from "../lib/themes";
+import HomeHero from "./HomeHero.astro";
+import Arrow from "./Arrow.astro";
+import RealtorImage from "./RealtorImage.astro";
+import HomeAbout from "./HomeAbout.astro";
+import HomeJournal from "./HomeJournal.astro";
+import HomeContact from "./HomeContact.astro";
+
+interface Props {
+  template: Theme;
+  profile: Profile;
+  hero: Photo & { headline: string; summary: string };
+  demo?: Theme;
+  about?: About;
+  services?: Partial<Record<(typeof serviceNames)[number], ServiceOverrides>>;
+}
+
+const { template, profile, hero, demo, about, services } = Astro.props;
+---
+<HomeHero {template} {hero} {profile} {demo} {services} />
+
+<section id="services" class="home-paths realtor-width" aria-labelledby="home-paths-title">
+  <h2 id="home-paths-title">Where are you headed?</h2>
+  <div class="home-path-grid">
+    {serviceNames.map((service) => {
+      const card = serviceCard(service, services?.[service]?.hero, !!demo);
+      return (
+        <a class:list={["home-path", `home-path-${service}`, card.photo && "home-path-photo"]} href={realtorPath(service, demo)}>
+          {card.photo && (
+            <div class="home-path-image"><RealtorImage photo={card.photo} sizes="(max-width: 650px) 90vw, 44vw" maxWidth={1280} decorative /></div>
+          )}
+          <div class="home-path-copy">
+            <span class="realtor-kicker">{card.label}</span>
+            <h3>{card.cardTitle}</h3>
+            <span class="home-path-link">{card.cardLink} <Arrow direction="out" /></span>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</section>
+
+<HomeAbout {profile} {about} {demo} />
+<HomeJournal {demo} />
+<HomeContact {profile} photo={hero} preview={!!demo} />
