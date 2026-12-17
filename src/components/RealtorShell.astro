@@ -6,6 +6,7 @@ import { brandVariables, type Brand, type Theme } from "../lib/themes";
 import BrandMark from "./BrandMark.astro";
 import CallLink from "./CallLink.astro";
 import { phoneHref } from "../lib/phone";
+import { formatLicense } from "../lib/site";
 
 interface Props {
   template: Theme;
@@ -53,7 +54,7 @@ const inlineContact = servicePage || page === "home" || page === "about";
     </div>
     <div class="realtor-footer-details">
       {demo && <p>Illustrative template preview</p>}
-      <p data-preview-license>{profile.license && `License ${profile.license}`}</p>
+      <p data-preview-license>{formatLicense(profile.license)}</p>
       <p data-preview-address>{profile.address}</p>
       {!demo && (
         <p class="realtor-footer-contact">

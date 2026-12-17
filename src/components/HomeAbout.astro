@@ -1,7 +1,7 @@
 ---
 import { realtorPath } from "../lib/services";
 import type { Theme } from "../lib/themes";
-import type { About, Profile } from "../lib/site";
+import { formatLicense, type About, type Profile } from "../lib/site";
 import RealtorImage from "./RealtorImage.astro";
 
 interface Props {
@@ -24,13 +24,13 @@ const { portrait, specialties } = about;
       <div class="home-about-identity">
         <span data-preview-market>{profile.market}</span>
         <span data-preview-brokerage hidden={!profile.brokerage}>{profile.brokerage}</span>
-        <span data-preview-license hidden={!profile.license}>{profile.license && `License ${profile.license}`}</span>
+        <span data-preview-license hidden={!profile.license}>{formatLicense(profile.license)}</span>
       </div>
       {!standalone && <a class="home-text-link home-about-link" href={realtorPath("about", demo)}>More about <span data-preview-name>{profile.name}</span></a>}
     </div>
-    {portrait && <figure class="home-about-portrait">
+    {portrait ? <figure class="home-about-portrait">
       <div class="home-about-image"><RealtorImage photo={portrait} sizes="(max-width: 650px) 90vw, 42vw" maxWidth={1280} priority={standalone} /></div>
-    </figure>}
+    </figure> : !demo && <p class="home-about-placeholder">Placeholder: headshot</p>}
     {specialties?.length ? (
       <dl class="home-about-specialties">
         {specialties.map(({ title, detail }) => <div><dt>{title}</dt><dd>{detail}</dd></div>)}

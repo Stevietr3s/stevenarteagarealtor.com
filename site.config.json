@@ -1,28 +1,42 @@
 {
   "version": 1,
-  "mode": "catalog",
+  "mode": "site",
   "indexable": false,
   "siteUrl": "",
-  "template": "dwell",
+  "template": "juniper",
   "brand": {},
   "profile": {
-    "name": "",
-    "brokerage": "",
-    "phone": "",
-    "email": "",
-    "license": "",
-    "address": "",
-    "market": "",
-    "bio": "",
-    "disclosures": []
+    "name": "Steven Arteaga",
+    "brokerage": "Pellego, Inc.",
+    "phone": "(916) 287-0299",
+    "email": "steven.arteaga@pellego.com",
+    "license": "DRE #02172295",
+    "address": "23121 Verdugo Dr #100, Laguna Hills, CA 92653",
+    "market": "Roseville, Lincoln, Rocklin, and Greater Sacramento",
+    "bio": "Placeholder: bio",
+    "disclosures": [
+      "Equal Housing Opportunity. Housing is offered in compliance with federal, state, and local fair housing laws."
+    ]
   },
-  "about": {},
+  "about": {
+    "story": "Placeholder: about story"
+  },
   "services": {},
-  "seo": {},
+  "seo": {
+    "about": {
+      "description": "Steven Arteaga, Realtor with Pellego, Inc., serving Roseville, Lincoln, Rocklin, and Greater Sacramento."
+    }
+  },
+  "areas": [
+    "Roseville",
+    "Lincoln",
+    "Rocklin",
+    "Greater Sacramento"
+  ],
   "hero": {
-    "headline": "",
-    "summary": "",
-    "image": "",
-    "alt": ""
+    "headline": "Roseville, Lincoln, Rocklin, and Greater Sacramento.",
+    "summary": "Steven Arteaga, Realtor with Pellego, Inc., serving Roseville, Lincoln, Rocklin, and Greater Sacramento.",
+    "image": "/images/juniper.webp",
+    "alt": "Placeholder: hero and listing photo"
   }
 }

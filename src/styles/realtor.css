@@ -19,6 +19,7 @@
 .realtor-width { width: min(1440px, calc(100% - clamp(2.75rem, 13vw, 13rem))); margin-inline: auto; }
 .realtor .arrow { flex: none; }
 .realtor-kicker { text-transform: uppercase; letter-spacing: .18em; font-weight: 680; font-size: .73rem; }
+.photo-placeholder-note { margin-top: .85rem; max-width: 36ch; font-size: .82rem; letter-spacing: .01em; }
 .realtor-form .realtor-kicker { font-family: ui-monospace, monospace; letter-spacing: .06em; }
 .realtor-header {
   min-height: clamp(78px, 7.1vw, 108px);

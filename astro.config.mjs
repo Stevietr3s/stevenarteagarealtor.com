@@ -10,10 +10,14 @@ if (catalogOrigin && mode !== "catalog") {
   throw new Error("GitHub Pages publishes the template catalog. Set mode to catalog for this deployment.");
 }
 
+// This site is served at the domain root (stevenarteagarealtor.com via GitHub Pages).
+// A catalog deploy can still pass its own origin and base.
+const siteOrigin = catalogOrigin || siteUrl.trim() || undefined;
+
 export default defineConfig({
   output: "static",
   devToolbar: { enabled: false },
   trailingSlash: "always",
-  site: catalogOrigin || siteUrl.trim() || undefined,
-  base: catalogOrigin ? process.env.PAGES_CATALOG_BASE : undefined,
+  site: siteOrigin,
+  base: catalogOrigin ? process.env.PAGES_CATALOG_BASE : "/",
 });
