@@ -21,16 +21,15 @@ const alternate = service === "buyers" ? "sellers" : "buyers";
 const splitHero = template !== "tide" && !(template === "dwell" && service === "sellers");
 ---
 <div class:list={["service-page", `service-${service}`]}>
-  <section class="service-hero" aria-labelledby="service-title" data-call-start>
-    <div class="service-hero-image photo-window">
+  <section class:list={["service-hero", !copy.hero.image && "service-hero-text"]} aria-labelledby="service-title" data-call-start>
+    {copy.hero.image && <div class="service-hero-image photo-window">
       <RealtorImage photo={copy.hero} sizes={splitHero ? "(max-width: 650px) 100vw, max(62vw, 80svh)" : "max(100vw, 100svh)"} priority />
       {template === "tide" && <Waves />}
-    </div>
+    </div>}
     <div class="service-hero-copy">
       <p class="realtor-kicker">{copy.label} <span class="service-kicker-separator" aria-hidden="true"></span> <span data-preview-market>{profile.market}</span></p>
       <h1 id="service-title">{copy.heading}{copy.emphasis && <> <em>{copy.emphasis}</em></>}</h1>
       <p class="service-lead">{copy.lead}</p>
-      {copy.hero.alt.startsWith("Placeholder:") && <p class="photo-placeholder-note">{copy.hero.alt}</p>}
       <CallLink {...call} class="realtor-button" />
     </div>
   </section>

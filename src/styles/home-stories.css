@@ -3,7 +3,6 @@
 .home-areas h2 { margin: .7rem 0 1.4rem; font-size: clamp(2.4rem, 5vw, 4.6rem); letter-spacing: -.045em; }
 .home-areas ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.5rem; list-style: none; padding: 0; margin: 0; }
 .home-areas li { border-top: 1px solid var(--site-line); padding-top: .85rem; font-family: var(--site-display); font-size: clamp(1.35rem, 2vw, 2rem); line-height: 1.15; }
-.home-areas-note { margin-top: 1.35rem; max-width: 42ch; font-size: .95rem; }
 .home-about-placeholder {
   margin: 0;
   max-width: 16rem;

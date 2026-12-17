@@ -1,0 +1,14 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+<a class:list={["direct-cell", className]} href="tel:+19162870299">
+  <span class="direct-cell-dot" aria-hidden="true"></span>
+  <span class="direct-cell-copy">
+    <span class="direct-cell-k">Direct Cell</span>
+    <span class="direct-cell-num">(916) 287-0299</span>
+  </span>
+</a>

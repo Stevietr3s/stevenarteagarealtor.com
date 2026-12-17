@@ -12,10 +12,10 @@ const entries = articles.length > 0 ? articles : journalGuides(demo);
   <div class="realtor-width">
     <div class="home-journal-header">
       <div>
-        <p class="realtor-kicker">{articles.length ? "The journal" : "Guides & journal"}</p>
+        <p class="realtor-kicker">{articles.length ? "The blog" : "Guides"}</p>
         <h2 id="home-journal-title">Advice for your next move.</h2>
       </div>
-      <a href={realtorPath("journal", demo)} class="home-text-link">View the journal <span aria-hidden="true">↗</span></a>
+      <a href={realtorPath("journal", demo)} class="home-text-link">View the blog <span aria-hidden="true">↗</span></a>
     </div>
     <JournalCards {entries} featured={articles.length > 0} />
   </div>

@@ -95,7 +95,7 @@ export function articleStructuredData({ slug, title, description, publishedAt, u
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Journal", item: siteUrl(realtorPath("journal")) },
+          { "@type": "ListItem", position: 1, name: "Blog", item: siteUrl(realtorPath("journal")) },
           { "@type": "ListItem", position: 2, name: title, item: url },
         ],
       },

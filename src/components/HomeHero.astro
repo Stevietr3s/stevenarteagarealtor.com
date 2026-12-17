@@ -21,7 +21,7 @@ interface Props {
 const { template, profile, hero, demo, services } = Astro.props;
 const marketInHeadline = Boolean(profile.market) && hero.headline.includes(profile.market.replace(/\.+$/, ""));
 const sources = demo ? servicePhotos : services;
-const photos: Photo[] = [hero];
+const photos: Photo[] = hero.image ? [hero] : [];
 if (template === "grove" || template === "dwell") {
   for (const photo of [sources?.sellers?.detail ?? sources?.sellers?.hero, sources?.buyers?.detail ?? sources?.buyers?.hero]) {
     if (photo && !photos.some(({image}) => image === photo.image)) photos.push(photo);
@@ -40,11 +40,10 @@ const ending = words.slice(split).join(" ");
     <h1 id="realtor-hero-title">{opening && opening + " "}<em>{ending}</em></h1>
     <div class="hero-summary">
       <p>{hero.summary}</p>
-      {hero.alt.startsWith("Placeholder:") && <p class="photo-placeholder-note">{hero.alt}</p>}
       <CallLink name={profile.name} phone={profile.phone} preview={!!demo} class="realtor-button" />
     </div>
   </div>
-  <div class="hero-art" data-perspective={template === "grove" || undefined}>
+  {photos.length > 0 && <div class="hero-art" data-perspective={template === "grove" || undefined}>
     <div class="hero-photos">
       {photos.map((photo, i) => (
         <div class="hero-photo" data-position={i} aria-hidden={i !== 0 ? "true" : undefined}>
@@ -63,7 +62,7 @@ const ending = words.slice(split).join(" ");
       </div>
     )}
     {template === "tide" && <Waves />}
-  </div>
+  </div>}
   {(template === "dwell" || template === "form") && (
     <a class="hero-explore" href="#services"><Arrow direction="down" /><span>Explore services</span></a>
   )}
@@ -79,10 +78,10 @@ const ending = words.slice(split).join(" ");
 <script>
   import { addPerspective } from "../lib/perspective";
   const hero = document.querySelector<HTMLElement>(".realtor-hero")!;
-  const art = hero.querySelector<HTMLElement>(".hero-art")!;
-  if (art.hasAttribute("data-perspective")) addPerspective(art);
+  const art = hero.querySelector<HTMLElement>(".hero-art");
+  if (art?.hasAttribute("data-perspective")) addPerspective(art);
   const controls = hero.querySelector<HTMLElement>(".gallery-controls");
-  if (controls) {
+  if (controls && art) {
     const status = controls.querySelector<HTMLElement>("[role=status]")!;
     const current = controls.querySelector<HTMLElement>("[data-slide]")!;
     const photos = [...art.querySelectorAll<HTMLElement>(".hero-photo")];

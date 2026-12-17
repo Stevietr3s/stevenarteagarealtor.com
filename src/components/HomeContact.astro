@@ -7,9 +7,9 @@ import type { Profile } from "../lib/site";
 const { profile, photo, preview } = Astro.props as { profile: Profile; photo: Photo; preview: boolean };
 ---
 <section id="contact" class="home-contact" aria-labelledby="home-contact-title" tabindex="-1">
-  <div class="home-contact-photo" aria-hidden="true">
+  {photo.image && <div class="home-contact-photo" aria-hidden="true">
     <RealtorImage {photo} sizes="100vw" decorative />
-  </div>
+  </div>}
   <div class="home-contact-layout realtor-width">
     <div class="home-contact-main">
       <p class="realtor-kicker">Let’s talk</p>

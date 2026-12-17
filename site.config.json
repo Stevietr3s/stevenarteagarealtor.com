@@ -4,7 +4,12 @@
   "indexable": false,
   "siteUrl": "",
   "template": "juniper",
-  "brand": {},
+  "brand": {
+    "background": "#0B1512",
+    "ink": "#F4EFE6",
+    "accent": "#5AC0A2",
+    "font": "fine"
+  },
   "profile": {
     "name": "Steven Arteaga",
     "brokerage": "Pellego, Inc.",
@@ -40,7 +45,7 @@
   "hero": {
     "headline": "Roseville, Lincoln, Rocklin, and Greater Sacramento.",
     "summary": "Steven Arteaga, Realtor with Pellego, Inc., serving Roseville, Lincoln, Rocklin, and Greater Sacramento.",
-    "image": "/images/juniper.webp",
-    "alt": "Placeholder: hero and listing photo"
+    "image": "",
+    "alt": ""
   }
 }

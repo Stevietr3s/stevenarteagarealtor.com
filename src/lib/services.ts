@@ -3,7 +3,7 @@ import type { Theme } from "./themes";
 
 export const serviceNames = ["buyers", "sellers"] as const;
 export type Service = (typeof serviceNames)[number];
-export const realtorPages = ["home", ...serviceNames, "about", "journal"] as const;
+export const realtorPages = ["home", ...serviceNames, "services", "about", "journal"] as const;
 export type RealtorPage = (typeof realtorPages)[number];
 export type Photo = { image: string; alt: string };
 
