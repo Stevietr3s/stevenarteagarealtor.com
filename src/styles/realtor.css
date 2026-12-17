@@ -77,12 +77,13 @@
 .realtor-call-number { border-left: 1px solid currentColor; padding-left: .65rem; }
 .realtor-footer { padding: 2.6rem var(--edge) 2rem; display: flex; flex-direction: column; align-items: stretch; gap: 1.75rem; border-top: 1px solid var(--site-line); }
 .realtor-footer-main { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
-.find-steven { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.1rem; padding-top: 1.15rem; border-top: 1px solid var(--site-line); }
-.find-steven p { letter-spacing: .14em; text-transform: uppercase; font-size: .74rem; font-weight: 720; }
-.find-steven nav { display: flex; flex-wrap: wrap; gap: .55rem; }
-.find-steven a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--site-ink) 32%, transparent); border-radius: 50%; color: inherit; }
-.find-steven a:hover, .find-steven a:focus-visible { background: var(--site-accent); color: var(--site-button-ink); border-color: var(--site-accent); }
-.find-steven svg { width: 18px; height: 18px; }
+.find-steven { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding-top: 24px; border-top: 1px solid var(--site-line); }
+.find-steven p { margin: 0; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--site-ink) 68%, transparent); font-size: .72rem; font-weight: 600; }
+.find-steven nav { display: flex; flex: 1 1 18rem; flex-wrap: wrap; gap: 10px; }
+.find-steven a { width: auto; height: auto; border: 1px solid var(--site-line); border-radius: 999px; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; display: inline-flex; color: inherit; text-decoration: none; font-size: .95rem; }
+.find-steven a:hover { background: transparent; color: inherit; border-color: var(--site-accent); }
+.find-steven a:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 4px; box-shadow: none; }
+.find-steven-icon { flex: 0 0 18px; width: 18px; height: 18px; }
 .realtor-footer p { font-size: .88rem; }
 .realtor-footer-details { text-align: right; }
 .realtor-footer-contact { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .35rem 1rem; }
