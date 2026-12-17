@@ -14,12 +14,14 @@ interface Props {
 }
 
 const { profile, about, photo, demo } = Astro.props;
+const intro = profile.bio.trim();
+const story = about.story?.split(/\n\s*\n/).map((part) => part.trim()).filter((part) => part && part !== intro) ?? [];
 ---
 <HomeAbout {profile} {about} {demo} standalone />
 <section class="about-page-approach realtor-width" aria-labelledby="about-approach-title">
   <div class="about-page-approach-intro">
     <h2 id="about-approach-title">How I can help with your move.</h2>
-    {about.story?.split(/\n\s*\n/).map((part) => <p>{part}</p>)}
+    {story.map((part) => <p>{part}</p>)}
   </div>
   <div class="about-page-services">
     <a href={realtorPath("buyers", demo)}>
