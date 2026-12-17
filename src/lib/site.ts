@@ -64,7 +64,11 @@ function parseSite() {
   const missing = Object.entries({
     ...config.profile,
     ...config.hero,
-  }).filter(([key, value]) => key !== "disclosures" && !value).map(([key]) => key);
+  }).filter(([key, value]) => {
+    if (key === "disclosures") return false;
+    if ((key === "image" || key === "alt") && !config.hero.image) return false;
+    return !value;
+  }).map(([key]) => key);
 
   const issues = missing.length ? ["Complete these fields in site.config.json: " + missing.join(", ")] : [];
   if (config.profile.email && !z.email().safeParse(config.profile.email).success) issues.push("Enter a valid public email address.");

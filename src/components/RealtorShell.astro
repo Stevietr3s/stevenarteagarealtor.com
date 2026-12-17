@@ -4,6 +4,8 @@ import { realtorPath, type RealtorPage } from "../lib/services";
 import type { Profile } from "../lib/site";
 import { brandVariables, type Brand, type Theme } from "../lib/themes";
 import BrandMark from "./BrandMark.astro";
+import PellegoLogo from "./PellegoLogo.astro";
+import DirectCell from "./DirectCell.astro";
 import CallLink from "./CallLink.astro";
 import { phoneHref } from "../lib/phone";
 import { formatLicense } from "../lib/site";
@@ -18,9 +20,8 @@ interface Props {
 
 const { template, brand, profile, demo, page } = Astro.props;
 const homeLink = realtorPath("home", demo);
-const navigation = [["buyers", "Buy"], ["sellers", "Sell"], ["about", "About"], ["journal", "Journal"]] as const;
+const navigation = [["buyers", "Buyers"], ["sellers", "Sellers"], ["services", "Services"], ["about", "About"], ["journal", "Blog"]] as const;
 const servicePage = page === "buyers" || page === "sellers";
-const inlineContact = servicePage || page === "home" || page === "about";
 ---
 <div
   class:list={["realtor", "realtor-" + template, servicePage && "realtor-service", page === "home" && "realtor-home"]}
@@ -29,7 +30,13 @@ const inlineContact = servicePage || page === "home" || page === "about";
 >
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="realtor-header">
-    <a class="realtor-wordmark" href={homeLink} aria-current={page === "home" ? "page" : undefined}><BrandMark {template} /><span data-preview-name>{profile.name}</span></a>
+    <a class="realtor-wordmark" href={homeLink} aria-current={page === "home" ? "page" : undefined}>
+      {demo ? <BrandMark {template} /> : <PellegoLogo />}
+      <span class="wordmark-text">
+        <span data-preview-name>{profile.name}</span>
+        {!demo && profile.brokerage && <small>{profile.brokerage}</small>}
+      </span>
+    </a>
     <button hidden type="button" class="menu-toggle" aria-label="Menu" aria-controls="main-navigation" aria-expanded="false">
       <span></span><span></span>
     </button>
@@ -38,18 +45,22 @@ const inlineContact = servicePage || page === "home" || page === "about";
         <a href={realtorPath(section, demo)} aria-current={page === section ? "page" : undefined}>{label}</a>
       ))}
     </nav>
-    <CallLink class="realtor-header-contact" name={profile.name} phone={profile.phone} preview={!!demo} previewHref={inlineContact ? undefined : homeLink + "#contact"} compact />
+    {demo
+      ? <CallLink class="realtor-header-contact" name={profile.name} phone={profile.phone} preview previewHref={servicePage || page === "home" || page === "about" ? undefined : homeLink + "#contact"} compact />
+      : <DirectCell class="realtor-header-contact" />}
   </header>
   <main id="main-content" tabindex="-1"><slot /></main>
   <footer class="realtor-footer">
     <div>
-      <a class="realtor-wordmark" href={homeLink}><BrandMark {template} /><span data-preview-name>{profile.name}</span></a>
+      <a class="realtor-wordmark" href={homeLink}>
+        {demo ? <BrandMark {template} /> : <PellegoLogo />}
+        <span data-preview-name>{profile.name}</span>
+      </a>
       <p data-preview-brokerage>{profile.brokerage}</p>
       <nav aria-label="Footer">
-        <a href={realtorPath("buyers", demo)}>Buying</a>
-        <a href={realtorPath("sellers", demo)}>Selling</a>
-        <a href={realtorPath("about", demo)}>About</a>
-        <a href={realtorPath("journal", demo)}>Journal</a>
+        {navigation.map(([section, label]) => (
+          <a href={realtorPath(section, demo)}>{label}</a>
+        ))}
       </nav>
     </div>
     <div class="realtor-footer-details">

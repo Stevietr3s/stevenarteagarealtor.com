@@ -1,0 +1,16 @@
+---
+import { sitePath } from "../lib/paths";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+<img
+  class:list={["pellego-logo", className]}
+  src={sitePath("/images/pellego-mark.webp")}
+  width="36"
+  height="36"
+  alt=""
+/>

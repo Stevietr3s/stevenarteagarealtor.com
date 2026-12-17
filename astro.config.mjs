@@ -20,4 +20,7 @@ export default defineConfig({
   trailingSlash: "always",
   site: siteOrigin,
   base: catalogOrigin ? process.env.PAGES_CATALOG_BASE : "/",
+  redirects: {
+    "/journal": "/blog/",
+  },
 });
