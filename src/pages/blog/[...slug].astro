@@ -24,7 +24,7 @@ const data = post?.data;
 const articles = post ? undefined : await journalEntries();
 const metadata = data ? { title: `${data.title} | ${profile.name}`, description: data.description } : pageMetadata("journal", {
   title: `${profile.market} Real Estate Blog | ${profile.name}`,
-  description: `Explore real estate articles and guides for buying and selling a home in ${profile.market}, written by ${profile.name}.`,
+  description: `Articles and guides I write for you about buying and selling a home in ${profile.market}.`,
 });
 const image = data?.cover ?? hero;
 const Content = post ? (await render(post)).Content : undefined;

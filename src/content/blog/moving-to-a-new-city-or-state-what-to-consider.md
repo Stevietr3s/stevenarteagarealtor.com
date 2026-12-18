@@ -9,7 +9,7 @@ status: published
 publishedAt: 2026-11-16
 ---
 
-A new city looks simple on a weekend visit. The hard parts show up after the truck leaves: a commute you did not test, a tax bill you did not model, or a school boundary that is not the one you assumed. Steven Arteaga moved from Orange County to Roseville in 2024. The useful part of that move was not a slogan about starting over. It was a list. The same list works if you are coming into Greater Sacramento or leaving California for somewhere else.
+A new city looks simple on a weekend visit. The hard parts show up after the truck leaves: a commute you did not test, a tax bill you did not model, or a school boundary that is not the one you assumed. I moved from Orange County to Roseville in 2024. The useful part of that move was not a slogan about starting over. It was a list. The same list works if you are coming into Greater Sacramento or leaving California for somewhere else.
 
 ## Look past the first weekend
 
@@ -93,4 +93,4 @@ Look at infrastructure and commercial projects you can actually verify: city pla
 </table>
 </div>
 
-Whether you are moving into Greater Sacramento or leaving it, call Steven Arteaga at (916) 287-0299 or email steven.arteaga@pellego.com. A relocation goes better when the checklist is finished before the moving truck is booked.
+Whether you are moving into Greater Sacramento or leaving it, call me at (916) 287-0299 or email steven.arteaga@pellego.com. A relocation goes better when the checklist is finished before the moving truck is booked.

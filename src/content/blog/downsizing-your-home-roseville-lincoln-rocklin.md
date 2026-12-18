@@ -27,7 +27,7 @@ Estate sales and donation pickups can take the volume once you have sorted. Doin
 
 ## Skip the remodel you will not live with
 
-Sellers who are leaving sometimes spend savings on a kitchen they will never cook in. For a downsizing sale, clean presentation and essential fixes usually matter more than a renovation. Paint, lighting, and a tidy yard help buyers see a smaller or simpler house as a fresh start. A new layout that you chose for a home you are exiting rarely pays you back in a way you can count on.
+If you are leaving, it is easy to spend savings on a kitchen you will never cook in. For a downsizing sale, clean presentation and essential fixes usually matter more than a renovation. Paint, lighting, and a tidy yard help buyers see a smaller or simpler house as a fresh start. A new layout that you chose for a home you are exiting rarely pays you back in a way you can count on.
 
 Fix what is unsafe or actively failing. Leave taste updates to the next owner unless a specific defect will dominate every showing.
 
@@ -111,4 +111,4 @@ Before you list, sketch the money that has to come out of the sale: typical clos
   <figcaption>Downsizing works better when the next home is defined before the garage is emptied.</figcaption>
 </figure>
 
-If you are weighing a smaller place in Roseville, Lincoln, or Rocklin, call Steven Arteaga at (916) 287-0299 or email steven.arteaga@pellego.com. You can map the order of the move before you touch a single closet.
+If you are weighing a smaller place in Roseville, Lincoln, or Rocklin, call me at (916) 287-0299 or email steven.arteaga@pellego.com. You can map the order of the move before you touch a single closet.

@@ -15,7 +15,7 @@ interface Props {
 const { name, phone, class: className, preview, previewHref = "#contact", compact, showNumber } = Astro.props;
 ---
 <a class:list={["realtor-call", className]} href={preview ? previewHref : phoneHref(phone)}>
-  <span class="realtor-call-text">{preview ? "Contact" : "Call"} <span class:list={[compact && "visually-hidden"]} data-preview-name>{name}</span></span>
+  <span class="realtor-call-text">{preview ? "Contact" : "Call me"}{preview && <> <span class:list={[compact && "visually-hidden"]} data-preview-name>{name}</span></>}</span>
   {showNumber && <span class="realtor-call-number" data-preview-number>{phone}</span>}
   <Arrow direction={compact ? "out" : "right"} />
 </a>

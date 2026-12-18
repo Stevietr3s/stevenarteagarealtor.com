@@ -17,7 +17,7 @@ Selling one well is less about pretending the house is new and more about being 
 
 In established neighborhoods, the setting is part of the product. A large lot, a shaded front yard, and a layout that already fits how people live can stand out next to newer construction that is still filling in. Buyers who want that character are often willing to take on some updating. They are less willing to guess whether a stain on the ceiling is old paint or an active leak.
 
-That is why the first walk-through should be practical. Look at the systems a lender or an inspector is likely to notice: roof condition, water heater, furnace or heat pump, visible plumbing, and the electrical panel. Then look at the things that shape a first impression: lighting, paint, flooring wear, and how the yard meets the street. Steven Arteaga's civil engineering degree from UC Davis and his construction work in California, Arizona, and Texas are useful here. The goal is not a speech about the house. It is a short list of what is sound, what needs a decision, and what can wait.
+That is why the first walk-through should be practical. Look at the systems a lender or an inspector is likely to notice: roof condition, water heater, furnace or heat pump, visible plumbing, and the electrical panel. Then look at the things that shape a first impression: lighting, paint, flooring wear, and how the yard meets the street. My civil engineering degree from UC Davis and my construction work in California, Arizona, and Texas are useful here. The goal is not a speech about the house. It is a short list of what is sound, what needs a decision, and what can wait.
 
 ## Price for condition, not just square footage
 
@@ -39,7 +39,7 @@ Safety and lender-flagged items come first. An active roof leak, a panel that an
 
 Deferred cosmetic wear is next, and it is optional. Paint, worn flooring, and dated fixtures change how a house feels. They do not always return their cost. If the budget is limited, spend it where a buyer will hesitate, not where they will simply say the kitchen is from another decade.
 
-Major aging systems sit in the middle. A roof or HVAC unit near the end of its life can be replaced, priced into the list price, or offered as a credit. The right choice depends on your timeline and on what similar homes in Roseville, Rocklin, Lincoln, or Sacramento have already done. A full kitchen or bath remodel right before a sale is the item most sellers should question. It is expensive, it takes time, and a buyer may still want to change it.
+Major aging systems sit in the middle. A roof or HVAC unit near the end of its life can be replaced, priced into the list price, or offered as a credit. The right choice depends on your timeline and on what similar homes in Roseville, Rocklin, Lincoln, or Sacramento have already done. A full kitchen or bath remodel right before a sale is the item you should question. It is expensive, it takes time, and a buyer may still want to change it.
 
 <div class="article-table">
 <table>
@@ -117,4 +117,4 @@ A traditional listing with a light refresh and full MLS exposure is often the wa
 
 An as-is path can make more sense when the timeline is short, the repair list is long, or you do not want to manage contractors before you move. "As-is" still means honest disclosure. It means you are not promising to renovate. It does not mean hiding a leak. The choice is about net proceeds, effort, and how you want the next sixty days to feel.
 
-If you are sorting an older home in Roseville, Lincoln, Rocklin, or Greater Sacramento, call Steven Arteaga at (916) 287-0299 or email steven.arteaga@pellego.com. A walk-through is enough to separate the work that matters from the work that can wait.
+If you are sorting an older home in Roseville, Lincoln, Rocklin, or Greater Sacramento, call me at (916) 287-0299 or email steven.arteaga@pellego.com. A walk-through is enough to separate the work that matters from the work that can wait.
