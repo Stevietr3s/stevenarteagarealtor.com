@@ -1,5 +1,7 @@
 ---
 title: "How Cost Segregation Works in Real Estate Tax Planning"
+seoTitle: "Cost Segregation for a Sacramento Rental"
+seoDescription: "How separating building components can speed up depreciation on a rental, and why that question belongs with your CPA."
 description: "An introduction to cost segregation studies—how separating building components can accelerate depreciation and improve near-term cash flow when you own rental property."
 category: "Tax & Ownership Strategy"
 cover:
@@ -11,7 +13,7 @@ sourceUrls:
   - "https://www.irs.gov/publications/p946"
 ---
 
-Cost segregation is a tax tool you hear about when you buy a rental or a small commercial building. The idea is straightforward. Instead of treating the entire building as one asset that depreciates slowly, an engineering study looks for parts of the property that the tax rules already allow to be written off on shorter schedules. The study does not create a deduction out of nothing. It sorts costs you have already capitalized into the buckets the IRS describes.
+Cost segregation is a tax tool you hear about when you buy a [rental](/blog/costs-of-keeping-an-inherited-house-greater-sacramento/) or a small commercial building. The idea is straightforward. Instead of treating the entire building as one asset that depreciates slowly, an engineering study looks for parts of the property that the tax rules already allow to be written off on shorter schedules. The study does not create a deduction out of nothing. It sorts costs you have already capitalized into the buckets the IRS describes.
 
 This is general education, not a recommendation for any property. The rules move, and the math depends on your return.
 
@@ -99,6 +101,6 @@ A study has a fee. The benefit depends on the depreciable basis of the property,
 
 ## Who should be at the table
 
-If you are buying an investment property in Roseville, Lincoln, Rocklin, or Greater Sacramento, my job is the real estate: condition, price, rent potential you can verify, and the terms of the purchase. The cost segregation question belongs with a CPA and a specialist who does the engineering work. Bring them in before you assume a study will change the deal.
+If you are [buying an investment property](/buyers/) in Roseville, Lincoln, Rocklin, or Greater Sacramento, my job is the real estate: condition, price, rent potential you can verify, and the terms of the purchase. The cost segregation question belongs with a CPA and a specialist who does the engineering work. Bring them in before you assume a study will change the deal.
 
 Call me at (916) 287-0299 or email steven.arteaga@pellego.com if you want help looking at the property itself. For the tax treatment, start with your CPA.

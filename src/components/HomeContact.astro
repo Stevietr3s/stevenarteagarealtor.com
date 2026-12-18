@@ -11,7 +11,7 @@ const background = !preview
 ---
 <section id="contact" class="home-contact" aria-labelledby="home-contact-title" tabindex="-1">
   {background && <div class="home-contact-photo" aria-hidden="true">
-    <RealtorImage photo={background} sizes="100vw" decorative />
+    <RealtorImage photo={background} sizes="(max-width: 700px) 100vw, 100vw" maxWidth={1280} decorative />
   </div>}
   <div class="home-contact-layout realtor-width">
     <div class="home-contact-main">

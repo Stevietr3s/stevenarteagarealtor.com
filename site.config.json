@@ -32,8 +32,28 @@
   },
   "services": {},
   "seo": {
+    "home": {
+      "title": "Roseville Real Estate Agent | Steven Arteaga"
+    },
+    "buyers": {
+      "title": "Buy a Home in Placer County | Steven Arteaga",
+      "description": "I help you get clear on what matters, see homes worth your time, and know what you're signing before you offer in Roseville."
+    },
+    "sellers": {
+      "title": "Sell a Home in Roseville | Steven Arteaga",
+      "description": "I help you see what your Roseville or Placer County home could sell for, what to do first, and how timing fits your next move."
+    },
+    "services": {
+      "title": "Greater Sacramento Real Estate Services",
+      "description": "Buyer representation, listing, pricing, relocation, and first-home guidance for Roseville, Lincoln, Rocklin, and Greater Sacramento."
+    },
     "about": {
+      "title": "About Steven Arteaga | Roseville Realtor",
       "description": "I'm a Realtor with Pellego, Inc. I serve Roseville, Lincoln, Rocklin, and Greater Sacramento."
+    },
+    "journal": {
+      "title": "Placer County Real Estate Blog | Steven Arteaga",
+      "description": "Guides I write for you on buying and selling a home in Roseville, Placer County, and Greater Sacramento."
     }
   },
   "areas": [

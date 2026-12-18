@@ -1,5 +1,5 @@
 ---
-import { realtorPath } from "../lib/services";
+import { listedServices, realtorPath } from "../lib/services";
 import type { Profile } from "../lib/site";
 
 interface Props {
@@ -7,13 +7,6 @@ interface Props {
 }
 
 const { profile } = Astro.props;
-const offerings = [
-  ["Buyer representation", "Look at homes together, compare what you see in person, and prepare an offer when you are ready to write one."],
-  ["Listing and selling", "Talk through how to prepare a home, how to present it, and how to compare the offers that come in."],
-  ["Pricing and market analysis", "Review recent comparable sales and homes on the market when you are choosing a list price or an offer price. That is a range to discuss, not a promised result."],
-  ["Relocation", "If you are moving to or from the area, line up the timing of a home search and a sale."],
-  ["First-time buyer guidance", "Walk through the early questions: what to ask a lender, what to notice at a showing, and which decisions can wait."],
-];
 ---
 <section class="services-page realtor-width" aria-labelledby="services-title">
   <p class="realtor-kicker">{profile.brokerage || "Services"}</p>
@@ -23,12 +16,18 @@ const offerings = [
     {profile.market ? ` in ${profile.market}` : ""}.
   </p>
   <ol>
-    {offerings.map(([title, detail]) => (
-      <li>
-        <h2>{title}</h2>
-        <p>{detail}</p>
-      </li>
-    ))}
+    {listedServices.map(({ title, detail, ...item }) => {
+      const link = "link" in item ? item.link : undefined;
+      const [before, after] = link ? detail.split(link.label) : [detail];
+      return (
+        <li>
+          <h2>{title}</h2>
+          <p>
+            {link ? <>{before}<a href={realtorPath(link.page)}>{link.label}</a>{after}</> : detail}
+          </p>
+        </li>
+      );
+    })}
   </ol>
   <nav class="services-next" aria-label="Related">
     <a href={realtorPath("buyers")}>Buyers</a>

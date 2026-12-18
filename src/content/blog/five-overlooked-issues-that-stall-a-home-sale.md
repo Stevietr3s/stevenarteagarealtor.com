@@ -1,5 +1,7 @@
 ---
 title: "Five Overlooked Issues That Can Stall a Home Sale in Greater Sacramento"
+seoTitle: "Five Issues That Stall a Sacramento Sale"
+seoDescription: "Cosmetic wear, odors, moisture, and inspection surprises that can stall a sale, and how to handle them before you list in Greater Sacramento."
 description: "Small cosmetic wear, lingering odors, moisture concerns, and surprise inspection findings can cool buyer interest fast. Here is how to spot and address them before listing."
 category: "Home Selling Strategy"
 cover:
@@ -9,7 +11,7 @@ status: published
 publishedAt: 2026-12-01
 ---
 
-Buyers in Greater Sacramento often decide faster than you expect, and they decide on details. A scuffed corner or a smell in the hallway does not mean the house is unsound. It does tell a buyer to wonder what else has been put off. Most of those doubts can be answered before the first showing if you look for them on purpose.
+Buyers in Greater Sacramento often decide faster than you expect, and they decide on details. A scuffed corner or a smell in the hallway does not mean the house is unsound. It does tell a buyer to wonder what else has been put off. Most of those doubts can be answered [before the first showing](/blog/selling-an-older-home-roseville-greater-sacramento/) if you look for them on purpose.
 
 ## Why small things stop a sale
 
@@ -81,4 +83,4 @@ A pre-listing look, whether it is a careful walk with me or a pre-listing inspec
 </table>
 </div>
 
-If you want a second set of eyes before you list in Greater Sacramento, call me at (916) 287-0299 or email steven.arteaga@pellego.com. A pre-listing walk is a better time to find the small things than the week a buyer is deciding.
+If you want a second set of eyes [before you list](/sellers/) in Greater Sacramento, call me at (916) 287-0299 or email steven.arteaga@pellego.com. A pre-listing walk is a better time to find the small things than the week a buyer is deciding.

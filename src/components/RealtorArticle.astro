@@ -26,7 +26,7 @@ const { title, description, author, authorLink, journalLink, category, cover, pu
     <p>By <a href={authorLink} rel="author" data-preview-name>{author}</a>{publishedAt && <> · <time datetime={publishedAt.toISOString()}>{publicationDate.format(publishedAt)}</time></>}</p>
     {updatedAt && <p>Updated <time datetime={updatedAt.toISOString()}>{publicationDate.format(updatedAt)}</time></p>}
     {cover && <RealtorImage class="realtor-article-cover" photo={cover} sizes="(max-width: 780px) 86vw, 42rem" maxWidth={1600} priority />}
-    <slot />
+    <div class="article-body"><slot /></div>
     {sourceUrls.length > 0 && (
       <section class="realtor-sources" aria-label="Sources">
         <h2>Sources</h2>

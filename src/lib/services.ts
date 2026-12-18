@@ -2,6 +2,31 @@ import { sitePath } from "./paths";
 import type { Theme } from "./themes";
 
 export const serviceNames = ["buyers", "sellers"] as const;
+
+export const listedServices = [
+  {
+    title: "Buyer representation",
+    detail: "Look at homes together, compare what you see in person, and prepare an offer when you are ready to write one.",
+    link: { label: "write one", page: "buyers" },
+  },
+  {
+    title: "Listing and selling",
+    detail: "Talk through how to prepare a home, how to present it, and how to compare the offers that come in.",
+    link: { label: "prepare a home", page: "sellers" },
+  },
+  {
+    title: "Pricing and market analysis",
+    detail: "Review recent comparable sales and homes on the market when you are choosing a list price or an offer price. That is a range to discuss, not a promised result.",
+  },
+  {
+    title: "Relocation",
+    detail: "If you are moving to or from the area, line up the timing of a home search and a sale.",
+  },
+  {
+    title: "First-time buyer guidance",
+    detail: "Walk through the early questions: what to ask a lender, what to notice at a showing, and which decisions can wait.",
+  },
+] as const;
 export type Service = (typeof serviceNames)[number];
 export const realtorPages = ["home", ...serviceNames, "services", "about", "journal"] as const;
 export type RealtorPage = (typeof realtorPages)[number];

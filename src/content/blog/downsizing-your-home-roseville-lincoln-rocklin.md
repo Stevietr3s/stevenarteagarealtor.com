@@ -1,5 +1,6 @@
 ---
 title: "A Practical Guide to Downsizing Your Home in Roseville, Lincoln, and Rocklin"
+seoTitle: "Downsizing a Home in Roseville or Rocklin"
 description: "How to simplify repairs, decluttering, timing, and selling costs when moving into a smaller, lower-maintenance home in Placer County."
 category: "Preparing & Transitioning"
 cover:
@@ -9,7 +10,7 @@ status: published
 publishedAt: 2026-11-26
 ---
 
-Downsizing in Roseville, Lincoln, or Rocklin is often a clear decision and a messy project. You may want one story, a smaller yard, or a place closer to family. The hard part is everything attached to the house you are leaving: years of belongings, a list of small repairs, and the question of whether to sell before you buy.
+Downsizing in Roseville, Lincoln, or Rocklin is often a clear decision and a messy project. You may want [one story](/blog/buying-in-a-55-plus-community-what-to-check/), a smaller yard, or a place closer to family. The hard part is everything attached to the house you are leaving: years of belongings, a list of small repairs, and the question of whether to [sell](/sellers/) before you [buy](/buyers/).
 
 A workable plan starts with the next home, not with a dumpster on day one.
 

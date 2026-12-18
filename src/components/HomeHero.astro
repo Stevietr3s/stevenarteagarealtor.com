@@ -37,7 +37,7 @@ const ending = words.slice(split).join(" ");
 ---
 <section class="realtor-hero" aria-labelledby="realtor-hero-title">
   {backdrop && <div class="hero-backdrop" aria-hidden="true">
-    <RealtorImage photo={backdrop} sizes="100vw" priority decorative />
+    <RealtorImage photo={backdrop} sizes="(max-width: 700px) 100vw, 100vw" maxWidth={960} priority decorative />
   </div>}
   <div class="realtor-hero-inner">
     {!marketInHeadline && <p class="realtor-kicker"><span data-preview-market>{profile.market}</span></p>}

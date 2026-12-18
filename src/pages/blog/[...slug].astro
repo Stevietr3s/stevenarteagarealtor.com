@@ -5,7 +5,7 @@ import RealtorShell from "../../components/RealtorShell.astro";
 import JournalIndex from "../../components/JournalIndex.astro";
 import RealtorArticle from "../../components/RealtorArticle.astro";
 import { journalEntries, publishedPosts } from "../../lib/blog";
-import { articleStructuredData, pageMetadata } from "../../lib/seo";
+import { articleStructuredData, documentTitle, journalStructuredData, pageMetadata } from "../../lib/seo";
 import { realtorPath } from "../../lib/services";
 import { brandFor, isCatalog, site } from "../../lib/site";
 
@@ -19,18 +19,29 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props as { post?: CollectionEntry<"posts"> };
-const { profile, hero, template } = site;
+const { profile, template } = site;
 const data = post?.data;
 const articles = post ? undefined : await journalEntries();
-const metadata = data ? { title: `${data.title} | ${profile.name}`, description: data.description } : pageMetadata("journal", {
+const metadata = data ? {
+  title: documentTitle(data.seoTitle ?? data.title, profile.name),
+  description: data.seoDescription ?? data.description,
+} : pageMetadata("journal", {
   title: `${profile.market} Real Estate Blog | ${profile.name}`,
   description: `Articles and guides I write for you about buying and selling a home in ${profile.market}.`,
 });
-const image = data?.cover ?? hero;
 const Content = post ? (await render(post)).Content : undefined;
-const structuredData = post && data?.publishedAt ? articleStructuredData({ ...data, slug: post.id, publishedAt: data.publishedAt }) : undefined;
+const structuredData = post && data?.publishedAt
+  ? articleStructuredData({
+      slug: post.id,
+      title: data.title,
+      description: data.description,
+      publishedAt: data.publishedAt,
+      updatedAt: data.updatedAt,
+      cover: data.cover,
+    })
+  : articles ? journalStructuredData(articles) : undefined;
 ---
-<Page {...metadata} image={image.image} imageAlt={image.alt} article={data?.publishedAt} updatedAt={data?.updatedAt} noindex={articles?.length === 0} {structuredData}>
+<Page {...metadata} image={data?.cover?.image} imageAlt={data?.cover?.alt} article={data?.publishedAt} updatedAt={data?.updatedAt} noindex={articles?.length === 0} {structuredData}>
   <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} page={post ? undefined : "journal"}>
     {!post && <JournalIndex {profile} {articles} />}
     {Content && data && (
