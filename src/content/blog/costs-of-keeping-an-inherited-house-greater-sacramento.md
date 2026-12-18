@@ -9,8 +9,7 @@ cover:
   alt: "Classic two-story Northern California suburban home on a quiet tree-lined street at twilight with warm porch light"
 status: published
 publishedAt: 2026-11-21
-sourceUrls:
-  - "https://www.boe.ca.gov/prop19/"
+sourceUrls: ["https://www.boe.ca.gov/prop19/"]
 ---
 
 An inherited house can feel like a gift and a second job at the same time. The furniture is still there. The bills do not pause because the family is grieving or because the heirs live in another city. If you share the decision with siblings, every repair becomes a group vote.

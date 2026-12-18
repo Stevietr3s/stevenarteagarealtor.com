@@ -2,15 +2,14 @@
 title: "How Cost Segregation Works in Real Estate Tax Planning"
 seoTitle: "Cost Segregation for a Sacramento Rental"
 seoDescription: "How separating building components can speed up depreciation on a rental, and why that question belongs with your CPA."
-description: "An introduction to cost segregation studies—how separating building components can accelerate depreciation and improve near-term cash flow when you own rental property."
+description: "An introduction to cost segregation studies: how separating building components can accelerate depreciation and improve near-term cash flow when you own rental property."
 category: "Tax & Ownership Strategy"
 cover:
   image: "/images/blog/cost-segregation.webp"
   alt: "Upscale modern two-story California stucco and stone residential investment home at twilight with architectural lighting"
 status: published
 publishedAt: 2026-12-09
-sourceUrls:
-  - "https://www.irs.gov/publications/p946"
+sourceUrls: ["https://www.irs.gov/publications/p946"]
 ---
 
 Cost segregation is a tax tool you hear about when you buy a [rental](/blog/costs-of-keeping-an-inherited-house-greater-sacramento/) or a small commercial building. The idea is straightforward. Instead of treating the entire building as one asset that depreciates slowly, an engineering study looks for parts of the property that the tax rules already allow to be written off on shorter schedules. The study does not create a deduction out of nothing. It sorts costs you have already capitalized into the buckets the IRS describes.

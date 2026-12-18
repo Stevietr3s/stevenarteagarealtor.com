@@ -1,7 +1,7 @@
 ---
 title: "Understanding Contingencies Before Selling Your Home in Placer County"
 seoTitle: "Home Sale Contingencies in Placer County"
-description: "A clear breakdown of inspection, appraisal, loan, and sale contingencies in California home sales—and how you can negotiate stronger terms when you sell."
+description: "A clear breakdown of inspection, appraisal, loan, and sale contingencies in California home sales, and how you can negotiate stronger terms when you sell."
 category: "Home Selling Strategy"
 cover:
   image: "/images/blog/selling-contingencies.webp"

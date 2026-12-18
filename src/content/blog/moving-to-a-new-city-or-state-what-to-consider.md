@@ -2,7 +2,7 @@
 title: "Moving to a New City or State? Seven Factors to Evaluate Before You Relocate"
 seoTitle: "Before You Move to Greater Sacramento"
 seoDescription: "Jobs, living costs, schools, healthcare, commute, and growth to check before you move to Greater Sacramento or leave California."
-description: "A grounded relocation checklist covering jobs, cost of living, schools, healthcare, commute, and long-term growth—whether you are moving to Greater Sacramento or leaving California."
+description: "A grounded relocation checklist covering jobs, cost of living, schools, healthcare, commute, and long-term growth, whether you are moving to Greater Sacramento or leaving California."
 category: "Relocation & Lifestyle"
 cover:
   image: "/images/blog/moving-new-city.webp"
