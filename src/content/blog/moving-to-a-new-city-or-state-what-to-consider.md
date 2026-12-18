@@ -1,6 +1,8 @@
 ---
 title: "Moving to a New City or State? Seven Factors to Evaluate Before You Relocate"
-description: "A grounded relocation checklist covering jobs, cost of living, schools, healthcare, commute, and long-term growth—whether you are moving to Greater Sacramento or leaving California."
+seoTitle: "Before You Move to Greater Sacramento"
+seoDescription: "Jobs, living costs, schools, healthcare, commute, and growth to check before you move to Greater Sacramento or leave California."
+description: "A grounded relocation checklist covering jobs, cost of living, schools, healthcare, commute, and long-term growth, whether you are moving to Greater Sacramento or leaving California."
 category: "Relocation & Lifestyle"
 cover:
   image: "/images/blog/moving-new-city.webp"
@@ -13,7 +15,7 @@ A new city looks simple on a weekend visit. The hard parts show up after the tru
 
 ## Look past the first weekend
 
-Visit more than once if you can, and visit on a weekday. A Saturday farmers' market is not a Tuesday school run. Write down what has to be true for the move to be a good one a year from now, then verify those items before you make an offer or give notice.
+Visit more than once if you can, and visit on a weekday. A Saturday farmers' market is not a Tuesday school run. Write down what has to be true for the move to be a good one a year from now, then verify those items before you [make an offer](/buyers/) or give notice.
 
 ## 1. Work, and the market around that job
 
@@ -93,4 +95,4 @@ Look at infrastructure and commercial projects you can actually verify: city pla
 </table>
 </div>
 
-Whether you are moving into Greater Sacramento or leaving it, call me at (916) 287-0299 or email steven.arteaga@pellego.com. A relocation goes better when the checklist is finished before the moving truck is booked.
+Whether you are [moving into Greater Sacramento](/services/) or leaving it, call me at (916) 287-0299 or email steven.arteaga@pellego.com. A relocation goes better when the checklist is finished before the moving truck is booked.

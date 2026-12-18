@@ -4,7 +4,7 @@ import RealtorShell from "../components/RealtorShell.astro";
 import RealtorService from "../components/RealtorService.astro";
 import AboutPage from "../components/AboutPage.astro";
 import ServicesPage from "../components/ServicesPage.astro";
-import { aboutStructuredData, pageMetadata, serviceStructuredData } from "../lib/seo";
+import { aboutStructuredData, pageMetadata, serviceStructuredData, servicesIndexStructuredData } from "../lib/seo";
 import { brandFor, isCatalog, site } from "../lib/site";
 import { serviceNames, servicePage, type Service } from "../lib/services";
 
@@ -26,12 +26,13 @@ const metadata = page === "services" ? pageMetadata("services", {
   title: `About ${profile.name} | ${profile.market} Real Estate Agent`,
   description: profile.bio.split(/\n\s*\n/)[0],
 });
-const image = copy?.hero.image ? copy.hero : about.portrait ?? (hero.image ? hero : undefined);
 const structuredData = service && copy
-  ? serviceStructuredData(service, copy.label, copy.lead)
-  : page === "about" ? aboutStructuredData() : undefined;
+  ? serviceStructuredData(service, copy.label, copy.lead, copy.faqs)
+  : page === "about" ? aboutStructuredData()
+  : page === "services" ? servicesIndexStructuredData()
+  : undefined;
 ---
-<Page {...metadata} image={image?.image} imageAlt={image?.alt} {structuredData}>
+<Page {...metadata} {structuredData}>
   <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} {page}>
     {page === "services" ? <ServicesPage {profile} /> : service && copy ? <RealtorService {template} {service} {copy} {profile} /> : <AboutPage {profile} {about} photo={hero} />}
   </RealtorShell>

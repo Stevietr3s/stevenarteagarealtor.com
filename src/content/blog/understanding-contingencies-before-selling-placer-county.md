@@ -1,6 +1,7 @@
 ---
 title: "Understanding Contingencies Before Selling Your Home in Placer County"
-description: "A clear breakdown of inspection, appraisal, loan, and sale contingencies in California home sales—and how you can negotiate stronger terms when you sell."
+seoTitle: "Home Sale Contingencies in Placer County"
+description: "A clear breakdown of inspection, appraisal, loan, and sale contingencies in California home sales, and how you can negotiate stronger terms when you sell."
 category: "Home Selling Strategy"
 cover:
   image: "/images/blog/selling-contingencies.webp"
@@ -9,9 +10,9 @@ status: published
 publishedAt: 2026-12-15
 ---
 
-When a buyer writes an offer on a home in Placer County, the price on the first page is only part of the deal. Contingencies are the checkpoints built into a California purchase contract. They give the buyer time to confirm the property, the value, and the loan before their deposit is fully at risk. If you are selling, those same checkpoints decide whether escrow stays calm or turns into a second negotiation.
+When a buyer writes an offer on a home in Placer County, the price on the first page is only part of the deal. Contingencies are the checkpoints built into a California purchase contract. They give the buyer time to confirm the property, the value, and the loan before their deposit is fully at risk. If you are [selling](/sellers/), those same checkpoints decide whether escrow stays calm or turns into a second negotiation.
 
-Understanding them before you list lets you compare offers on terms, not just on the headline number.
+Understanding them [before you list](/blog/selling-an-older-home-roseville-greater-sacramento/) lets you compare offers on terms, not just on the headline number.
 
 ## What contingencies do in a California contract
 

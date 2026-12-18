@@ -17,6 +17,6 @@ const entries = articles.length > 0 ? articles : journalGuides(demo);
       </div>
       <a href={realtorPath("journal", demo)} class="home-text-link">View the blog <span aria-hidden="true">↗</span></a>
     </div>
-    <JournalCards {entries} featured={articles.length > 0} />
+    <JournalCards {entries} featured={articles.length > 0} sizes="(max-width: 650px) calc(100vw - 3.25rem), 42vw" maxWidth={960} />
   </div>
 </section>

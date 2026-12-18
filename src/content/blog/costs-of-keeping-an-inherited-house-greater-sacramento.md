@@ -1,5 +1,7 @@
 ---
 title: "The Real Costs of Keeping an Inherited House in Greater Sacramento"
+seoTitle: "Costs of an Inherited Sacramento Home"
+seoDescription: "Taxes, insurance, utilities, and upkeep to weigh before you keep, rent, or sell an inherited house in Greater Sacramento."
 description: "Inheriting a home also means inheriting its ongoing bills. Here is a breakdown of taxes, insurance, utilities, and upkeep to help you decide whether to keep, rent, or sell."
 category: "Tax & Ownership Strategy"
 cover:
@@ -7,8 +9,7 @@ cover:
   alt: "Classic two-story Northern California suburban home on a quiet tree-lined street at twilight with warm porch light"
 status: published
 publishedAt: 2026-11-21
-sourceUrls:
-  - "https://www.boe.ca.gov/prop19/"
+sourceUrls: ["https://www.boe.ca.gov/prop19/"]
 ---
 
 An inherited house can feel like a gift and a second job at the same time. The furniture is still there. The bills do not pause because the family is grieving or because the heirs live in another city. If you share the decision with siblings, every repair becomes a group vote.
@@ -115,6 +116,6 @@ Shutting everything off can create new problems: stagnant plumbing, no heat or a
 
 ## Keep, rent, or sell
 
-Moving in makes sense when someone in the family wants the house and can carry it. Renting can work when the numbers and the management are honest, including repairs a tenant will expect and the tax treatment your CPA describes. Selling, either after light preparation or as-is with full disclosure, fits when the emotional value does not outweigh the work of holding the property.
+Moving in makes sense when someone in the family wants the house and can carry it. Renting can work when the numbers and the management are honest, including repairs a tenant will expect and the [tax treatment](/blog/cost-segregation-in-real-estate-tax-planning/) your CPA describes. [Selling](/sellers/), either after light preparation or as-is with full disclosure, fits when the emotional value does not outweigh the work of holding the property.
 
 If the house is in Roseville, Lincoln, Rocklin, or Greater Sacramento, call me at (916) 287-0299 or email steven.arteaga@pellego.com for the real estate side of that choice. For the estate and the tax return, start with a California probate attorney and a CPA.

@@ -1,5 +1,7 @@
 ---
 title: "Buying in a 55+ Active Adult Community: What to Check First"
+seoTitle: "What to Check Before Buying a 55+ Home"
+seoDescription: "HOA dues, age rules, single-story layouts, and resale questions to review before you buy in a 55+ community in Roseville or Lincoln."
 description: "From HOA dues and age rules to single-story layouts and resale value, here is what to review before buying in a 55+ community in Lincoln, Roseville, or Greater Sacramento."
 category: "Relocation & Lifestyle"
 cover:
@@ -15,7 +17,7 @@ Read it before you fall in love with a floor plan.
 
 ## Why these communities draw Placer County buyers
 
-Single-level living, organized activities, trails, and golf are the usual reasons people look. The social piece matters as much as the house. A street of one-story homes can feel easier day to day, especially if stairs are already on your mind. None of that replaces a look at the governing documents.
+Single-level living, organized activities, trails, and golf are the usual reasons people look. The social piece matters as much as the house. A street of [one-story homes](/blog/downsizing-your-home-roseville-lincoln-rocklin/) can feel easier day to day, especially if stairs are already on your mind. None of that replaces a look at the governing documents.
 
 ## Location, care, and errands
 
@@ -82,4 +84,4 @@ Visit on a weekday morning and again later in the day. See whether the amenities
 </table>
 </div>
 
-If you are comparing 55+ homes in Lincoln, Roseville, or Greater Sacramento, call me at (916) 287-0299 or email steven.arteaga@pellego.com. Bring the questions above to the first conversation so the documents get read before the offer.
+If you are [comparing 55+ homes](/buyers/) in Lincoln, Roseville, or Greater Sacramento, call me at (916) 287-0299 or email steven.arteaga@pellego.com. Bring the questions above to the [first conversation](/services/) so the documents get read before the offer.

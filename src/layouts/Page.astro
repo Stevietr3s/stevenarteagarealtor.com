@@ -5,10 +5,14 @@ import "@fontsource-variable/newsreader/standard-italic.css";
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/manrope";
+import newsreaderLatin from "@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2?url";
+import newsreaderItalic from "@fontsource-variable/newsreader/files/newsreader-latin-standard-italic.woff2?url";
+import dmSansLatin from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 import "../styles/base.css";
 import { getImage } from "astro:assets";
 import { photoAsset } from "../lib/photo-assets";
 import { isCatalog, isIndexable, site } from "../lib/site";
+import { themes } from "../lib/themes";
 
 interface Props {
   title: string;
@@ -28,10 +32,18 @@ const canonical = publicPage ? new URL(Astro.url.pathname, site.siteUrl) : undef
 const summary = description.replace(/\s+/g, " ");
 const robots = publicPage ? "max-image-preview:large" :
   isIndexable && !privatePage ? "noindex, follow" : "noindex, nofollow";
-let socialImage;
-if (canonical && image) {
+const preloadFonts = !isCatalog && (site.brand.font ?? themes[site.template].brand.font) === "fine";
+let socialImage: { src: string; width: number; height: number } | undefined;
+if (canonical && article && image) {
   const src = await photoAsset(image);
-  socialImage = await getImage({ src, width: Math.min(src.width, 1200), format: "jpeg" });
+  const generated = await getImage({ src, width: Math.min(src.width, 1200), format: "jpeg" });
+  socialImage = {
+    src: generated.src,
+    width: Number(generated.attributes.width),
+    height: Number(generated.attributes.height),
+  };
+} else if (canonical) {
+  socialImage = { src: "/images/og-home.jpg", width: 1200, height: 630 };
 }
 ---
 <!doctype html>
@@ -45,6 +57,11 @@ if (canonical && image) {
         @view-transition { navigation: auto; }
       }
     </style>
+    {preloadFonts && <>
+      <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin />
+      <link rel="preload" href={newsreaderItalic} as="font" type="font/woff2" crossorigin />
+      <link rel="preload" href={dmSansLatin} as="font" type="font/woff2" crossorigin />
+    </>}
     <title>{title}</title>
     {isCatalog ? <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23171412'/%3E%3Cpath fill='%23ffbe8b' d='M6 36V21L24 7l18 14v7L24 14 12 24v12Zm10 4V26l8-6 18 14v7L24 27l-3 2v11Z'/%3E%3C/svg%3E" /> : <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}favicon.png`} />}
     {!isCatalog && <meta name="theme-color" content="#0B1512" />}
@@ -64,8 +81,8 @@ if (canonical && image) {
         {socialImage && <>
           <meta property="og:image" content={new URL(socialImage.src, canonical).href} />
           <meta property="og:image:type" content="image/jpeg" />
-          <meta property="og:image:width" content={String(socialImage.attributes.width)} />
-          <meta property="og:image:height" content={String(socialImage.attributes.height)} />
+          <meta property="og:image:width" content={String(socialImage.width)} />
+          <meta property="og:image:height" content={String(socialImage.height)} />
           {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
         </>}
       </>

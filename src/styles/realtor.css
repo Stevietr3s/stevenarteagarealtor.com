@@ -36,6 +36,7 @@
 .services-page { padding-block: clamp(3rem, 8vw, 7rem); }
 .services-page h1 { margin: .45rem 0 1rem; font-size: clamp(3.2rem, 7vw, 6.4rem); letter-spacing: -.04em; }
 .services-lead { max-width: 42rem; font-size: 1.12rem; }
+.services-page li a, .article-body :is(p, li) a { text-decoration: underline; text-underline-offset: .16em; }
 .services-page ol { list-style: none; padding: 0; margin: 2.4rem 0 0; }
 .services-page li { display: grid; grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.4fr); gap: .45rem 2rem; padding-block: 1.35rem; border-top: 1px solid var(--site-line); }
 .services-page h2 { font-size: clamp(1.55rem, 2.3vw, 2.15rem); }

@@ -6,9 +6,11 @@ interface Props {
   entries: JournalEntry[];
   featured?: boolean;
   archive?: boolean;
+  sizes?: string;
+  maxWidth?: number;
 }
 
-const { entries, featured = false, archive = false } = Astro.props;
+const { entries, featured = false, archive = false, sizes = "(max-width: 650px) 90vw, 44vw", maxWidth = 1280 } = Astro.props;
 const Heading = archive ? "h2" : "h3";
 ---
 <div class:list={[
@@ -20,7 +22,7 @@ const Heading = archive ? "h2" : "h3";
   {entries.map((entry, index) => (
     <article class:list={["home-journal-entry", featured && index === 0 && "home-journal-featured", entry.cover && "home-journal-illustrated"]} data-category={entry.category}>
       <a href={entry.href}>
-        {entry.cover && <div class="home-journal-image"><RealtorImage photo={entry.cover} sizes="(max-width: 650px) 90vw, 44vw" maxWidth={1280} /></div>}
+        {entry.cover && <div class="home-journal-image"><RealtorImage photo={entry.cover} {sizes} {maxWidth} /></div>}
         <div class="home-journal-copy">
           {(entry.category || entry.date) && (
             <div class="home-journal-meta">

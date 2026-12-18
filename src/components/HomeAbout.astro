@@ -29,7 +29,7 @@ const { portrait, specialties } = about;
       {!standalone && <a class="home-text-link home-about-link" href={realtorPath("about", demo)}>More about {demo ? <span data-preview-name>{profile.name}</span> : "me"}</a>}
     </div>
     {portrait ? <figure class="home-about-portrait">
-      <div class="home-about-image"><RealtorImage photo={portrait} sizes="(max-width: 650px) 90vw, 42vw" maxWidth={1280} priority={standalone} /></div>
+      <div class="home-about-image"><RealtorImage photo={portrait} sizes={standalone ? "(max-width: 650px) min(29rem, 92vw), 42vw" : "(max-width: 650px) min(29rem, calc(100vw - 3rem)), 40vw"} maxWidth={standalone ? 1280 : 960} priority={standalone} /></div>
     </figure> : !demo && <p class="home-about-placeholder">Placeholder: headshot</p>}
     {specialties?.length ? (
       <dl class="home-about-specialties">

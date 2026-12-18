@@ -17,7 +17,7 @@ const metadata = pageMetadata("home", {
     <Catalog />
   </Page>
 ) : (
-  <Page {...metadata} image={hero.image} imageAlt={hero.alt} structuredData={homeStructuredData()}>
+  <Page {...metadata} structuredData={homeStructuredData()}>
     <RealtorShell {template} brand={brandFor(template, site.brand)} {profile} page="home">
       <RealtorHome {template} {profile} {hero} services={site.services} about={site.about} areas={site.areas} />
     </RealtorShell>

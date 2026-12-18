@@ -12,6 +12,8 @@ const posts = defineCollection({
   loader: glob({ base: "./src/content/blog", pattern: "**/*.md" }),
   schema: z.strictObject({
     ...article,
+    seoTitle: text.max(60).optional(),
+    seoDescription: text.max(155).optional(),
     category: text.optional(),
     cover: photoSchema.refine(({ image }) => isPublicImage(image), {
       path: ["image"],

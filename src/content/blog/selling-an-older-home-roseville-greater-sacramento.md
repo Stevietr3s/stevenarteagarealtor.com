@@ -1,5 +1,6 @@
 ---
 title: "How to Sell an Older Home in Roseville and Greater Sacramento"
+seoTitle: "How to Sell an Older Roseville Home"
 description: "Practical steps for pricing, preparing, and deciding which repairs are worth tackling before you sell an older home in Roseville or Greater Sacramento."
 category: "Preparing & Transitioning"
 cover:
@@ -11,7 +12,7 @@ publishedAt: 2026-12-05
 
 Older homes in Roseville, Rocklin, Lincoln, and the wider Sacramento area often have the things many buyers still want: mature trees, a settled street, and a floor plan that has already lived through real use. They also invite closer questions. A buyer walking a 1970s ranch or a 1990s two-story is usually looking at the roof, the heating and cooling, the plumbing, and the electrical panel at the same time they are noticing the yard.
 
-Selling one well is less about pretending the house is new and more about being clear. Price for the condition you actually have, tidy the presentation, and decide which repairs change a buyer's decision. The rest can stay on the table as a conversation, not a surprise.
+[Selling](/sellers/) one well is less about pretending the house is new and more about being clear. Price for the condition you actually have, tidy the presentation, and decide [which repairs](/blog/five-overlooked-issues-that-stall-a-home-sale/) change a buyer's decision. The rest can stay on the table as a conversation, not a surprise.
 
 ## Why older homes take a different strategy
 
