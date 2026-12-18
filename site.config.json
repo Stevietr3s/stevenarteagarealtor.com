@@ -1,8 +1,8 @@
 {
   "version": 1,
   "mode": "site",
-  "indexable": false,
-  "siteUrl": "",
+  "indexable": true,
+  "siteUrl": "https://stevenarteagarealtor.com",
   "template": "juniper",
   "brand": {
     "background": "#0B1512",
