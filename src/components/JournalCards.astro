@@ -18,7 +18,7 @@ const Heading = archive ? "h2" : "h3";
   entries.length === 1 && "home-journal-grid-single",
 ]}>
   {entries.map((entry, index) => (
-    <article class:list={["home-journal-entry", featured && index === 0 && "home-journal-featured", entry.cover && "home-journal-illustrated"]}>
+    <article class:list={["home-journal-entry", featured && index === 0 && "home-journal-featured", entry.cover && "home-journal-illustrated"]} data-category={entry.category}>
       <a href={entry.href}>
         {entry.cover && <div class="home-journal-image"><RealtorImage photo={entry.cover} sizes="(max-width: 650px) 90vw, 44vw" maxWidth={1280} /></div>}
         <div class="home-journal-copy">
