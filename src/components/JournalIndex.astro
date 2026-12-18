@@ -17,6 +17,7 @@ const { profile, demo, articles = await journalEntries(demo) } = Astro.props as 
 };
 const template = demo ?? site.template;
 const entries = articles.length > 0 ? articles : journalGuides(demo);
+const filters = ["All", "Relocation & Lifestyle", "Tax & Ownership Strategy", "Home Selling Strategy", "Preparing & Transitioning"];
 ---
 <section class="journal-page" aria-labelledby="journal-page-title">
   <header class="journal-page-header">
@@ -32,8 +33,39 @@ const entries = articles.length > 0 ? articles : journalGuides(demo);
     </div>
   </header>
   <div class="journal-page-entries realtor-width">
+    {!demo && articles.length > 0 && (
+      <div class="blog-filters" role="toolbar" aria-label="Filter articles by category">
+        {filters.map((filter, index) => (
+          <button type="button" data-filter={filter === "All" ? "all" : filter} aria-pressed={index === 0 ? "true" : "false"}>{filter}</button>
+        ))}
+      </div>
+    )}
     <JournalCards {entries} archive />
+    <p class="blog-filter-empty" hidden>No articles in this category yet.</p>
   </div>
+  {!demo && articles.length > 0 && (
+    <script>
+      const root = document.querySelector(".journal-page-entries");
+      if (root) {
+        const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+        const cards = [...root.querySelectorAll<HTMLElement>("[data-category]")];
+        const empty = root.querySelector<HTMLElement>(".blog-filter-empty");
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const filter = button.dataset.filter;
+            buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+            let visible = 0;
+            cards.forEach((card) => {
+              const show = filter === "all" || card.dataset.category === filter;
+              card.hidden = !show;
+              if (show) visible += 1;
+            });
+            if (empty) empty.hidden = visible > 0;
+          });
+        });
+      }
+    </script>
+  )}
   <aside class="journal-page-contact" aria-labelledby="journal-contact-title">
     <div class="realtor-width">
       <div>

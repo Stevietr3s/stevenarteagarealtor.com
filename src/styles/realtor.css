@@ -95,7 +95,26 @@
 .realtor-page article { max-width: 67ch; margin: auto; }
 .realtor-page h1 { font-size: clamp(2.4rem, 5.6vw, 4.45rem); margin: .8rem 0 1.05rem; letter-spacing: -.04em; }
 .realtor-page article h2 { font-size: 1.9rem; margin: 2.2rem 0 .7rem; }
+.realtor-page article h3 { font-size: 1.28rem; margin: 1.5rem 0 .45rem; letter-spacing: -.02em; }
 .realtor-page article p + p { margin-top: 1rem; }
+.realtor-page article :is(ul, ol) { margin: .8rem 0 1.1rem; padding-left: 1.25rem; }
+.realtor-page article li + li { margin-top: .4rem; }
+.realtor-page article li { line-height: 1.55; }
+.blog-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.6rem; }
+.blog-filters button { min-height: 44px; padding: .55rem .95rem; border: 1px solid var(--site-line); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .92rem; cursor: pointer; }
+.blog-filters button[aria-pressed="true"] { background: var(--site-accent); color: var(--site-button-ink); border-color: var(--site-accent); }
+.blog-filters button:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 3px; }
+.blog-filter-empty { margin: 0 0 1.5rem; }
+.article-table { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.5rem 0 2rem; max-width: 100%; }
+.article-table table { width: 100%; min-width: 40rem; border-collapse: collapse; }
+.article-table th, .article-table td { border: 1px solid rgba(244, 239, 230, .16); padding: .8rem .95rem; text-align: left; vertical-align: top; color: #F4EFE6; line-height: 1.45; }
+.article-table th { background: #13241E; color: #5AC0A2; font-weight: 680; }
+.article-table tbody tr:nth-child(even) td { background: rgba(244, 239, 230, .045); }
+.article-infographic { background: #10201B; border: 1px solid rgba(90, 192, 162, .25); border-radius: 12px; padding: 1.25rem; margin: 2rem 0; overflow: visible; }
+.article-infographic svg { display: block; width: 100%; height: auto; overflow: visible; }
+.article-infographic figcaption { margin-top: .85rem; color: #F4EFE6; font-size: .92rem; line-height: 1.45; }
+.article-note { background: #10201B; border: 1px solid rgba(90, 192, 162, .4); border-radius: 12px; padding: 1rem 1.15rem; margin: 1.6rem 0; color: #F4EFE6; }
+.article-note strong { color: #5AC0A2; }
 .realtor-intro { font-size: 1.2rem; margin-bottom: 2rem !important; }
 .realtor-sources { margin-top: 2rem; }
 .realtor-article-cover { width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; margin: 1.5rem 0; }
