@@ -18,7 +18,7 @@ const service = page === "buyers" || page === "sellers" ? page : undefined;
 const copy = service ? servicePage(service, hero, site.services[service]) : undefined;
 const metadata = page === "services" ? pageMetadata("services", {
   title: `Services | ${profile.name}`,
-  description: `Buyer representation, listing and selling, pricing guidance, relocation, and first-time buyer help from ${profile.name} in ${profile.market}.`,
+  description: `How I can help you with buyer representation, listing and selling, pricing, relocation, and a first home in ${profile.market}.`,
 }) : pageMetadata(page, copy ? {
   title: `${service === "buyers" ? "Buy" : "Sell"} a Home in ${profile.market} | ${profile.name}`,
   description: `${copy.label} in ${profile.market}? ${copy.lead}`,

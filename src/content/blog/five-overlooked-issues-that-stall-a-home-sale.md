@@ -9,7 +9,7 @@ status: published
 publishedAt: 2026-12-01
 ---
 
-Buyers in Greater Sacramento often decide faster than sellers expect, and they decide on details. A scuffed corner or a smell in the hallway does not mean the house is unsound. It does tell a buyer to wonder what else has been put off. Most of those doubts can be answered before the first showing if you look for them on purpose.
+Buyers in Greater Sacramento often decide faster than you expect, and they decide on details. A scuffed corner or a smell in the hallway does not mean the house is unsound. It does tell a buyer to wonder what else has been put off. Most of those doubts can be answered before the first showing if you look for them on purpose.
 
 ## Why small things stop a sale
 
@@ -21,11 +21,11 @@ Scuffed trim, tired caulk, a cracked tile, a dead bulb, and loose hardware are a
 
 ## 2. Odors
 
-Pets, smoke, cooking, and a musty laundry room linger in ways sellers stop noticing. Heavy fragrance makes it worse. Buyers treat a strong air freshener as a cover, not a clean house. Wash soft surfaces, replace HVAC filters, open the house, and clean the source. If a smell remains after that, find it. Do not spray over it.
+Pets, smoke, cooking, and a musty laundry room linger in ways you stop noticing. Heavy fragrance makes it worse. Buyers treat a strong air freshener as a cover, not a clean house. Wash soft surfaces, replace HVAC filters, open the house, and clean the source. If a smell remains after that, find it. Do not spray over it.
 
 ## 3. Moisture
 
-Stains under a sink, a bath fan that does not vent outside, or a mark under a window are the items that turn an ordinary inspection into a negotiation. Deal with the water, not only the stain. If you need remediation, do it properly and keep the paperwork. A dried spot with no explanation is harder to defend than a repair with an invoice. Steven's construction experience is useful on this walk: follow the water, then decide whether the fix is simple or needs a specialist.
+Stains under a sink, a bath fan that does not vent outside, or a mark under a window are the items that turn an ordinary inspection into a negotiation. Deal with the water, not only the stain. If you need remediation, do it properly and keep the paperwork. A dried spot with no explanation is harder to defend than a repair with an invoice. My construction experience is useful on this walk: I follow the water, then we decide whether the fix is simple or needs a specialist.
 
 ## 4. The edges you share with neighbors
 
@@ -33,7 +33,7 @@ You cannot renovate the house next door. You can keep your side of a fence clear
 
 ## 5. Inspection items you could have found first
 
-A pre-listing look, whether it is a careful walk with your agent or a pre-listing inspection, lets you repair or price the issues on your calendar. Finding the same item after a buyer is in contract means you are negotiating with a deadline. You will not eliminate every note in a report. You can remove the ones that make a buyer feel the house was never looked after.
+A pre-listing look, whether it is a careful walk with me or a pre-listing inspection, lets you repair or price the issues on your calendar. Finding the same item after a buyer is in contract means you are negotiating with a deadline. You will not eliminate every note in a report. You can remove the ones that make a buyer feel the house was never looked after.
 
 <div class="article-table">
 <table>
@@ -73,7 +73,7 @@ A pre-listing look, whether it is a careful walk with your agent or a pre-listin
     </tr>
     <tr>
       <td>Inspection surprises</td>
-      <td>The seller never looked</td>
+      <td>You never looked</td>
       <td>You negotiate under a deadline</td>
       <td>Walk the house, or inspect it, before you are in contract</td>
     </tr>
@@ -81,4 +81,4 @@ A pre-listing look, whether it is a careful walk with your agent or a pre-listin
 </table>
 </div>
 
-If you want a second set of eyes before you list in Greater Sacramento, call Steven Arteaga at (916) 287-0299 or email steven.arteaga@pellego.com. A pre-listing walk is a better time to find the small things than the week a buyer is deciding.
+If you want a second set of eyes before you list in Greater Sacramento, call me at (916) 287-0299 or email steven.arteaga@pellego.com. A pre-listing walk is a better time to find the small things than the week a buyer is deciding.

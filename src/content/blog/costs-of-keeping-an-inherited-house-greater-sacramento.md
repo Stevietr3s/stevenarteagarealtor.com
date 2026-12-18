@@ -37,7 +37,7 @@ Look for a remaining mortgage, a home equity line, or a reverse mortgage. Revers
 
 ## Utilities, maintenance, and the yard
 
-Shutting everything off can create new problems: stagnant plumbing, no heat or air when the weather swings, and a yard that draws complaints. Keep enough service active to protect the house, change HVAC filters, and have someone walk the property on a schedule. Small leaks and pest entry are cheaper to catch early. Steven's construction background is relevant to that walk-through: the question is what will fail if the house sits, not what you might remodel someday.
+Shutting everything off can create new problems: stagnant plumbing, no heat or air when the weather swings, and a yard that draws complaints. Keep enough service active to protect the house, change HVAC filters, and have someone walk the property on a schedule. Small leaks and pest entry are cheaper to catch early. My construction background is relevant to that walk-through: the question is what will fail if the house sits, not what you might remodel someday.
 
 <div class="article-table">
 <table>
@@ -117,4 +117,4 @@ Shutting everything off can create new problems: stagnant plumbing, no heat or a
 
 Moving in makes sense when someone in the family wants the house and can carry it. Renting can work when the numbers and the management are honest, including repairs a tenant will expect and the tax treatment your CPA describes. Selling, either after light preparation or as-is with full disclosure, fits when the emotional value does not outweigh the work of holding the property.
 
-If the house is in Roseville, Lincoln, Rocklin, or Greater Sacramento, call Steven Arteaga at (916) 287-0299 or email steven.arteaga@pellego.com for the real estate side of that choice. For the estate and the tax return, start with a California probate attorney and a CPA.
+If the house is in Roseville, Lincoln, Rocklin, or Greater Sacramento, call me at (916) 287-0299 or email steven.arteaga@pellego.com for the real estate side of that choice. For the estate and the tax return, start with a California probate attorney and a CPA.

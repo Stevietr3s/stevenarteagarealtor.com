@@ -1,6 +1,6 @@
 ---
 title: "Understanding Contingencies Before Selling Your Home in Placer County"
-description: "A clear breakdown of inspection, appraisal, loan, and sale contingencies in California home sales—and how sellers can negotiate stronger terms."
+description: "A clear breakdown of inspection, appraisal, loan, and sale contingencies in California home sales—and how you can negotiate stronger terms when you sell."
 category: "Home Selling Strategy"
 cover:
   image: "/images/blog/selling-contingencies.webp"
@@ -9,7 +9,7 @@ status: published
 publishedAt: 2026-12-15
 ---
 
-When a buyer writes an offer on a home in Placer County, the price on the first page is only part of the deal. Contingencies are the checkpoints built into a California purchase contract. They give the buyer time to confirm the property, the value, and the loan before their deposit is fully at risk. For a seller, those same checkpoints decide whether escrow stays calm or turns into a second negotiation.
+When a buyer writes an offer on a home in Placer County, the price on the first page is only part of the deal. Contingencies are the checkpoints built into a California purchase contract. They give the buyer time to confirm the property, the value, and the loan before their deposit is fully at risk. If you are selling, those same checkpoints decide whether escrow stays calm or turns into a second negotiation.
 
 Understanding them before you list lets you compare offers on terms, not just on the headline number.
 
@@ -27,15 +27,15 @@ You cannot control what they find. You can reduce surprises. Complete disclosure
 
 ## The appraisal contingency
 
-If the buyer is using a loan, the lender orders an appraisal: an independent opinion of value for that loan. It is not your list price, and it is not a promise of what the house will appraise for. If the appraisal meets or exceeds the contract price, this checkpoint usually passes quietly. If it comes in lower, the parties typically do one of three things: the buyer brings more cash, the seller reduces the price, or some mix of the two. If they cannot agree, the buyer may be able to cancel under the appraisal contingency.
+If the buyer is using a loan, the lender orders an appraisal: an independent opinion of value for that loan. It is not your list price, and it is not a promise of what the house will appraise for. If the appraisal meets or exceeds the contract price, this checkpoint usually passes quietly. If it comes in lower, you and the buyer typically do one of three things: the buyer brings more cash, you reduce the price, or some mix of the two. If they cannot agree, the buyer may be able to cancel under the appraisal contingency.
 
-Sellers protect themselves by pricing from real comparable sales and by knowing, before they accept an offer, whether the buyer has room to cover a gap.
+You protect yourself by pricing from real comparable sales and by knowing, before you accept an offer, whether the buyer has room to cover a gap.
 
 ## The loan contingency
 
 A pre-qualification letter is a conversation. A fully underwritten pre-approval is a lender that has already reviewed income, assets, and credit, subject to the property itself. The loan contingency covers the time the lender needs to approve this purchase. If the loan is denied within the rules of the contract, the buyer can usually exit.
 
-Ask who the lender is, whether the file is underwritten, and how long they need. A strong price from a buyer whose financing is still a guess can put your moving date at risk. Comparing documentation across offers is one of the more useful things a seller can do in the first day.
+Ask who the lender is, whether the file is underwritten, and how long they need. A strong price from a buyer whose financing is still a guess can put your moving date at risk. Comparing documentation across offers is one of the more useful things you can do in the first day.
 
 ## Home-sale contingencies and cleaner terms
 
@@ -50,8 +50,8 @@ You do not have to accept every contingency a buyer proposes. You can counter on
     <tr>
       <th scope="col">Contingency</th>
       <th scope="col">What it covers</th>
-      <th scope="col">Main risk to the seller</th>
-      <th scope="col">How sellers protect themselves</th>
+      <th scope="col">Main risk to you</th>
+      <th scope="col">How you protect yourself</th>
     </tr>
   </thead>
   <tbody>
@@ -115,4 +115,4 @@ You do not have to accept every contingency a buyer proposes. You can counter on
   <figcaption>Milestones in a typical financed sale. Negotiations most often cluster around inspections and appraisal, before contingencies are removed.</figcaption>
 </figure>
 
-If you are comparing offers in Roseville, Lincoln, Rocklin, or elsewhere in Greater Sacramento, the contingency dates belong in that comparison. Call Steven Arteaga at (916) 287-0299 or email steven.arteaga@pellego.com before you accept terms you have not walked through.
+If you are comparing offers in Roseville, Lincoln, Rocklin, or elsewhere in Greater Sacramento, the contingency dates belong in that comparison. Call me at (916) 287-0299 or email steven.arteaga@pellego.com before you accept terms you have not walked through.

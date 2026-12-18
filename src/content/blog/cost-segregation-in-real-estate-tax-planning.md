@@ -1,6 +1,6 @@
 ---
 title: "How Cost Segregation Works in Real Estate Tax Planning"
-description: "An introduction to cost segregation studies for real estate investors—how separating building components can accelerate depreciation and improve near-term cash flow."
+description: "An introduction to cost segregation studies—how separating building components can accelerate depreciation and improve near-term cash flow when you own rental property."
 category: "Tax & Ownership Strategy"
 cover:
   image: "/images/blog/cost-segregation.webp"
@@ -11,7 +11,7 @@ sourceUrls:
   - "https://www.irs.gov/publications/p946"
 ---
 
-Cost segregation is a tax tool investors hear about when they buy a rental or a small commercial building. The idea is straightforward. Instead of treating the entire building as one asset that depreciates slowly, an engineering study looks for parts of the property that the tax rules already allow to be written off on shorter schedules. The study does not create a deduction out of nothing. It sorts costs you have already capitalized into the buckets the IRS describes.
+Cost segregation is a tax tool you hear about when you buy a rental or a small commercial building. The idea is straightforward. Instead of treating the entire building as one asset that depreciates slowly, an engineering study looks for parts of the property that the tax rules already allow to be written off on shorter schedules. The study does not create a deduction out of nothing. It sorts costs you have already capitalized into the buckets the IRS describes.
 
 This is general education, not a recommendation for any property. The rules move, and the math depends on your return.
 
@@ -89,9 +89,9 @@ The structural shell is the long-life piece: the building itself that stays on t
   <figcaption>A conceptual map only. The top bar is the standard building life. The lower bars name shorter buckets a study might identify. Lengths are not percentages.</figcaption>
 </figure>
 
-## What investors hope to gain
+## What you might hope to gain
 
-When a study is appropriate, the practical benefits people are looking for are earlier depreciation deductions, a bit more cash in the near term for the next improvement or the next purchase, and a written engineering record that lines up with the tax return. None of those are automatic. Bonus depreciation and passive-activity limits have changed before and can change again. Your CPA has to apply the year you are actually filing.
+When a study is appropriate, the practical benefits you are looking for are earlier depreciation deductions, a bit more cash in the near term for the next improvement or the next purchase, and a written engineering record that lines up with the tax return. None of those are automatic. Bonus depreciation and passive-activity limits have changed before and can change again. Your CPA has to apply the year you are actually filing.
 
 ## When it may not be worth it
 
@@ -99,6 +99,6 @@ A study has a fee. The benefit depends on the depreciable basis of the property,
 
 ## Who should be at the table
 
-If you are buying an investment property in Roseville, Lincoln, Rocklin, or Greater Sacramento, the agent's job is the real estate: condition, price, rent potential you can verify, and the terms of the purchase. The cost segregation question belongs with a CPA and a specialist who does the engineering work. Bring them in before you assume a study will change the deal.
+If you are buying an investment property in Roseville, Lincoln, Rocklin, or Greater Sacramento, my job is the real estate: condition, price, rent potential you can verify, and the terms of the purchase. The cost segregation question belongs with a CPA and a specialist who does the engineering work. Bring them in before you assume a study will change the deal.
 
-Call Steven Arteaga at (916) 287-0299 or email steven.arteaga@pellego.com if you want help looking at the property itself. For the tax treatment, start with your CPA.
+Call me at (916) 287-0299 or email steven.arteaga@pellego.com if you want help looking at the property itself. For the tax treatment, start with your CPA.

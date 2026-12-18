@@ -82,4 +82,4 @@ Visit on a weekday morning and again later in the day. See whether the amenities
 </table>
 </div>
 
-If you are comparing 55+ homes in Lincoln, Roseville, or Greater Sacramento, call Steven Arteaga at (916) 287-0299 or email steven.arteaga@pellego.com. Bring the questions above to the first conversation so the documents get read before the offer.
+If you are comparing 55+ homes in Lincoln, Roseville, or Greater Sacramento, call me at (916) 287-0299 or email steven.arteaga@pellego.com. Bring the questions above to the first conversation so the documents get read before the offer.
