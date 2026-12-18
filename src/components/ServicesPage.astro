@@ -19,7 +19,7 @@ const offerings = [
   <p class="realtor-kicker">{profile.brokerage || "Services"}</p>
   <h1 id="services-title">Services</h1>
   <p class="services-lead">
-    I'm a Realtor{profile.brokerage ? ` with ${profile.brokerage}` : ""}. I can help you buy or sell
+    I'm a Realtor{profile.brokerage ? ` with ${profile.brokerage.replace(/\.$/, "")}` : ""}. I can help you buy or sell
     {profile.market ? ` in ${profile.market}` : ""}.
   </p>
   <ol>
