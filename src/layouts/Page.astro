@@ -51,6 +51,18 @@ if (canonical && article && image) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!isCatalog && (
+      <>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZCS6LB6EY6"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-ZCS6LB6EY6');
+        </script>
+      </>
+    )}
     <!-- The browser checks for navigation transitions before external CSS finishes loading. -->
     <style is:inline>
       @media (prefers-reduced-motion: no-preference) {
