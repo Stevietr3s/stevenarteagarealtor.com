@@ -89,9 +89,11 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgb(11 21 18 / .84) 0%, rgb(11 21 18 / .78) 28%, rgb(11 21 18 / .22) 50%, rgb(11 21 18 / .05) 63%, transparent 70%),
-    rgb(11 21 18 / .12);
+    linear-gradient(90deg, rgb(11 21 18 / .92) 0%, rgb(11 21 18 / .88) 34%, rgb(11 21 18 / .78) 48%, rgb(11 21 18 / .58) 62%, rgb(11 21 18 / .28) 76%, transparent 90%),
+    rgb(11 21 18 / .2);
 }
+.realtor-hero:has(.hero-backdrop) h1 { max-width: 13.5ch; }
+.realtor-hero:has(.hero-backdrop) .hero-summary p { max-width: 32ch; }
 .realtor-hero:has(.hero-backdrop) .realtor-hero-inner { position: relative; z-index: 1; }
 .realtor-hero:has(.hero-backdrop) :is(h1, .hero-summary p) { text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
 
@@ -165,7 +167,8 @@
   .realtor-dwell .hero-explore span { display: none; }
   .realtor-juniper .realtor-hero { grid-template-columns: 1fr; gap: 2.3rem; padding-inline: 5%; }
   .realtor-juniper .realtor-hero-inner { text-align: center; }
-  .realtor-juniper .realtor-hero h1 { font-size: clamp(3.05rem,12.3vw,4.6rem); margin: .35em auto; }
+  .realtor-juniper .realtor-hero h1 { font-size: clamp(3.05rem, 12.3vw, 4.6rem); margin: .35em auto; }
+  .realtor-juniper .realtor-hero:not(:has(.hero-art)) h1 { max-width: 100%; overflow-wrap: anywhere; }
   .realtor-juniper .hero-summary p { margin-inline: auto; }
   .realtor-juniper .realtor-hero:not(:has(.hero-art)) { padding-inline: 5%; min-height: 0; }
   .realtor-juniper .realtor-hero:not(:has(.hero-art)) .realtor-hero-inner { text-align: left; }

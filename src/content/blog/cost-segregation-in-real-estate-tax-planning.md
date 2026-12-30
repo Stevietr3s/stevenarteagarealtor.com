@@ -81,12 +81,17 @@ The structural shell is the long-life piece: the building itself that stays on t
     <rect x="480" y="148" width="264" height="42" rx="8" fill="#13241E" stroke="#5AC0A2" />
     <g font-family="Georgia, serif" font-size="14" text-anchor="middle">
       <text x="126" y="174" fill="#0B1512">5- and 7-year</text>
-      <text x="358" y="174" fill="#F4EFE6">15-year land</text>
+      <text x="358" y="174" fill="#0B1512">15-year land</text>
       <text x="612" y="168" fill="#F4EFE6">27.5- or 39-year</text>
       <text x="612" y="186" fill="#F4EFE6">structure</text>
     </g>
     <text x="16" y="230" fill="#5AC0A2" font-family="Georgia, serif" font-size="14">Not drawn to scale. Bars show categories, not a share of value.</text>
   </svg>
+  <ul class="infographic-equivalent">
+    <li>Standard schedule: the whole building over 27.5 or 39 years.</li>
+    <li>Cost segregation buckets: 5- and 7-year, 15-year land, and the 27.5- or 39-year structure.</li>
+    <li>Not drawn to scale. The bars show categories, not a share of value.</li>
+  </ul>
   <figcaption>A conceptual map only. The top bar is the standard building life. The lower bars name shorter buckets a study might identify. Lengths are not percentages.</figcaption>
 </figure>
 
