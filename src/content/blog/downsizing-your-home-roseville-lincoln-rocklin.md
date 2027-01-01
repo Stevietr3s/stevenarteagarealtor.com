@@ -109,6 +109,12 @@ Before you list, sketch the money that has to come out of the sale: typical clos
       <text x="750" y="132">and the move</text>
     </g>
   </svg>
+  <ol class="infographic-equivalent">
+    <li>Clarify the next home and budget</li>
+    <li>Sort room by room</li>
+    <li>Choose prep and a listing plan</li>
+    <li>Coordinate close and the move</li>
+  </ol>
   <figcaption>Downsizing works better when the next home is defined before the garage is emptied.</figcaption>
 </figure>
 

@@ -113,6 +113,14 @@ You do not have to accept every contingency a buyer proposes. You can counter on
       <text x="470" y="48">and here</text>
     </g>
   </svg>
+  <ol class="infographic-equivalent">
+    <li>Offer accepted</li>
+    <li>Inspections. Talks often happen here.</li>
+    <li>Appraisal. Talks often happen here too.</li>
+    <li>Loan approval</li>
+    <li>Contingency removal</li>
+    <li>Close of escrow</li>
+  </ol>
   <figcaption>Milestones in a typical financed sale. Negotiations most often cluster around inspections and appraisal, before contingencies are removed.</figcaption>
 </figure>
 

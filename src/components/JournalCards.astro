@@ -21,8 +21,8 @@ const Heading = archive ? "h2" : "h3";
 ]}>
   {entries.map((entry, index) => (
     <article class:list={["home-journal-entry", featured && index === 0 && "home-journal-featured", entry.cover && "home-journal-illustrated"]} data-category={entry.category}>
-      <a href={entry.href}>
-        {entry.cover && <div class="home-journal-image"><RealtorImage photo={entry.cover} {sizes} {maxWidth} /></div>}
+      <a href={entry.href} aria-label={entry.title}>
+        {entry.cover && <div class="home-journal-image"><RealtorImage photo={entry.cover} {sizes} {maxWidth} decorative /></div>}
         <div class="home-journal-copy">
           {(entry.category || entry.date) && (
             <div class="home-journal-meta">

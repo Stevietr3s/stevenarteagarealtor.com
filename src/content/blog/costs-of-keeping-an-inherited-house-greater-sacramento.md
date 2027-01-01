@@ -111,6 +111,11 @@ Shutting everything off can create new problems: stagnant plumbing, no heat or a
       </g>
     </g>
   </svg>
+  <ul class="infographic-equivalent">
+    <li>Keep and live there: you occupy the home, the bills stay with you, and you have one household to run.</li>
+    <li>Rent it: it needs a manager, repairs before tenants, and a review of income with a CPA.</li>
+    <li>Sell it: list it prepared or as-is, you choose the timeline, and you net the costs before you commit.</li>
+  </ul>
   <figcaption>Three real options. The right one depends on whether anyone will live there, who can manage it, and what the carrying costs look like after you talk with a CPA and, if needed, a probate attorney.</figcaption>
 </figure>
 

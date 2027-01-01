@@ -109,6 +109,12 @@ Major aging systems sit in the middle. A roof or HVAC unit near the end of its l
       <text x="750" y="136">negotiation</text>
     </g>
   </svg>
+  <ol class="infographic-equivalent">
+    <li>Walk-through and prioritization</li>
+    <li>Targeted repairs and cleanup</li>
+    <li>Pricing and positioning</li>
+    <li>Launch and negotiation</li>
+  </ol>
   <figcaption>A four-step sequence for preparing an older home: look first, repair what matters, price for the condition you have, then launch.</figcaption>
 </figure>
 
